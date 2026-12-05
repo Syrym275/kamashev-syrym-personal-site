@@ -270,7 +270,7 @@
             },
             {
               "title": "City English olympiad, 2024",
-              "text": "Won a city-level olympiad in English as a high-school student."
+              "text": "Took part in the city-level English olympiad."
             },
             {
               "title": "Tech Orda course (2026)",
@@ -287,11 +287,11 @@
             },
             {
               "title": "Volunteering",
-              "text": "Member of the Kazakhstan Volunteer League; I took part in a range of volunteer projects."
+              "text": "Volunteering with the Kazakhstan Volunteer League."
             },
             {
               "title": "Fitness",
-              "text": "I go to the gym three times a week and lift weights to stay physically active."
+              "text": "I go to the gym three times a week."
             }
           ]
         }
@@ -328,8 +328,7 @@
           "kind": "Reinforcement learning, team project at work",
           "summary": "An AI controller for building heating and cooling. It uses reinforcement learning to aim for better thermal comfort at similar energy use to a standard controller. It is a team project from my work.",
           "details": [
-            "The code and the results are confidential, so they are not published here.",
-            "It was evaluated in simulation before any real-world trial."
+            "The code and the results are confidential, so they are not published here."
           ],
           "tags": [
             "Reinforcement learning",
