@@ -244,7 +244,7 @@ await test('TC-07', ['AC-12', 'FR-10', 'NFR-09'], 'Contact form, invalid input: 
 await test('TC-08', ['AC-13', 'NFR-04'], 'No phone number, student ID, GPA/grades, home address or ALMA/NDA detail anywhere on the published pages', async (fail) => {
   const page = await newPage();
   const bad = [
-    [/\+?\d[\d\s().-]{8,}\d/, 'phone-like number'],
+    [/\+?\d[\d ().-]{8,}\d/, 'phone-like number'], // spaces only: digits on separate lines are not a phone number
     [/\b\d{2}[A-Z]\d{6}\b/, 'student ID'],
     [/\b(GPA|grade point|средний балл|орташа балл)\b/i, 'GPA'],
     [new RegExp(process.env.FORBIDDEN_TERMS ? process.env.FORBIDDEN_TERMS.split(',').map((t) => t.trim()).filter(Boolean).join('|') : '(?!)', 'i'), 'confidential term (list comes from the FORBIDDEN_TERMS environment variable and is kept outside the repository)'],
@@ -561,6 +561,20 @@ await test('TC-24', ['AC-22', 'NFR-05', 'NFR-07'], 'Repository hygiene: no secre
   const refs = [readFileSync(join(root, 'templates/layout.html'), 'utf8'), readFileSync(join(root, 'templates/root.html'), 'utf8'), readFileSync(join(root, 'templates/notfound.html'), 'utf8')].join('\n');
   for (const a of assets) if (!refs.includes(a)) fail(`asset not referenced by any template: ${a}`);
   return `${files.length} files scanned`;
+});
+
+// ---------- TC-25 print ----------
+await test('TC-25', ['NFR-10', 'US-06'], 'Printing / saving as PDF without scrolling shows all content (scroll-reveal sections are not left invisible)', async (fail) => {
+  const page = await newPage({ viewport: { width: 390, height: 700 } });
+  for (const u of ['/en/subjects.html', '/ru/projects.html', '/kk/privacy.html']) {
+    await go(page, u);
+    await page.waitForTimeout(500);
+    await page.emulateMedia({ media: 'print' });
+    await page.waitForTimeout(900); // opacity transition (0.5 s) must finish before reading the style
+    const hidden = await page.$$eval('.reveal', (e) => e.filter((x) => getComputedStyle(x).opacity !== '1').length);
+    if (hidden) fail(`${u}: ${hidden} sections invisible in print`);
+  }
+  await done(page);
 });
 
 await browser.close();

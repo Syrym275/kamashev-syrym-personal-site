@@ -1,10 +1,10 @@
 {
   "label": "run3-after-all-fixes",
   "base": "http://localhost:8080",
-  "date": "2026-12-05T11:54:30.017Z",
+  "date": "2026-12-05T11:59:23.397Z",
   "browser": "chromium (Playwright 1.63.0)",
-  "total": 24,
-  "passed": 24,
+  "total": 25,
+  "passed": 25,
   "failed": 0,
   "results": [
     {
@@ -16,7 +16,7 @@
       "title": "Language switcher on every language page leads to the same page in the chosen language; <html lang> matches",
       "status": "PASS",
       "detail": "24 pages x 2 switches",
-      "ms": 7232
+      "ms": 6964
     },
     {
       "id": "TC-02",
@@ -26,7 +26,7 @@
       "title": "Root: remembered language wins, then browser language, otherwise English",
       "status": "PASS",
       "detail": "5 cases",
-      "ms": 501
+      "ms": 419
     },
     {
       "id": "TC-03",
@@ -38,7 +38,7 @@
       "title": "Every page: UTF-8, language-specific title and description, lang attribute, hreflang alternates",
       "status": "PASS",
       "detail": "25 pages",
-      "ms": 821
+      "ms": 631
     },
     {
       "id": "TC-04",
@@ -49,7 +49,7 @@
       "title": "Every internal link, stylesheet, script and image on every page resolves (HTTP 200) and CSS/JS actually load",
       "status": "PASS",
       "detail": "54 distinct URLs checked",
-      "ms": 1540
+      "ms": 1213
     },
     {
       "id": "TC-05",
@@ -60,7 +60,7 @@
       "title": "External links open safely (rel noopener noreferrer) and point to the published profiles",
       "status": "PASS",
       "detail": "https://github.com/Syrym275 https://www.linkedin.com/in/syrym-kamashev-b7910634a https://github.com/Syrym275/wrist-sleep-staging https://github.com/Syrym275/Smart-Campus-Room-Availability-Checker",
-      "ms": 1251
+      "ms": 1019
     },
     {
       "id": "TC-06",
@@ -71,7 +71,7 @@
       "title": "Contact form, valid input: builds a prefilled mailto draft in each language and sends no request",
       "status": "PASS",
       "detail": "3 languages",
-      "ms": 1377
+      "ms": 2203
     },
     {
       "id": "TC-07",
@@ -83,7 +83,7 @@
       "title": "Contact form, invalid input: field errors and summary in the page language, focus on first invalid field, ARIA state",
       "status": "PASS",
       "detail": "3 languages",
-      "ms": 2345
+      "ms": 593
     },
     {
       "id": "TC-08",
@@ -94,7 +94,7 @@
       "title": "No phone number, student ID, GPA/grades, home address or ALMA/NDA detail anywhere on the published pages",
       "status": "PASS",
       "detail": "26 pages scanned",
-      "ms": 782
+      "ms": 784
     },
     {
       "id": "TC-09",
@@ -105,7 +105,7 @@
       "title": "No horizontal scrolling or clipped header from 320 to 1920 px on every page",
       "status": "PASS",
       "detail": "8 widths x 26 pages",
-      "ms": 5903
+      "ms": 5675
     },
     {
       "id": "TC-10",
@@ -117,7 +117,7 @@
       "title": "Mobile menu (390 px) opens and closes by tap, Escape closes it, current page is marked",
       "status": "PASS",
       "detail": "3 languages",
-      "ms": 703
+      "ms": 642
     },
     {
       "id": "TC-11",
@@ -128,7 +128,7 @@
       "title": "Tap targets on a 390 px phone are at least 44x44 px (buttons, nav, switcher, footer links, form fields)",
       "status": "PASS",
       "detail": "",
-      "ms": 468
+      "ms": 431
     },
     {
       "id": "TC-12",
@@ -139,7 +139,7 @@
       "title": "Keyboard: first Tab shows the skip link, every focusable element shows a visible focus indicator",
       "status": "PASS",
       "detail": "",
-      "ms": 716
+      "ms": 634
     },
     {
       "id": "TC-13",
@@ -150,7 +150,7 @@
       "title": "axe-core WCAG 2.x A/AA scan (light and dark): 0 serious or critical violations on every page; all images have alt",
       "status": "PASS",
       "detail": "0 moderate/minor findings",
-      "ms": 9414
+      "ms": 9917
     },
     {
       "id": "TC-14",
@@ -161,7 +161,7 @@
       "title": "prefers-reduced-motion: reduce disables every animation and transition; normal mode still animates",
       "status": "PASS",
       "detail": "",
-      "ms": 294
+      "ms": 273
     },
     {
       "id": "TC-15",
@@ -173,7 +173,7 @@
       "title": "Unknown URL returns HTTP 404 with a page in all three languages linking to each home page",
       "status": "PASS",
       "detail": "",
-      "ms": 67
+      "ms": 68
     },
     {
       "id": "TC-16",
@@ -186,7 +186,7 @@
       "title": "All requests are same-origin, CSP meta on every page, no CSP violations, no console/page errors, no cookies",
       "status": "PASS",
       "detail": "",
-      "ms": 4686
+      "ms": 4669
     },
     {
       "id": "TC-17",
@@ -197,7 +197,7 @@
       "title": "JavaScript disabled: content and navigation are visible and readable; the contact form cannot leak typed data",
       "status": "PASS",
       "detail": "",
-      "ms": 560
+      "ms": 561
     },
     {
       "id": "TC-18",
@@ -208,7 +208,7 @@
       "title": "Error handling: blocked/throwing localStorage does not break language switching or the root redirect",
       "status": "PASS",
       "detail": "",
-      "ms": 198
+      "ms": 187
     },
     {
       "id": "TC-19",
@@ -229,7 +229,7 @@
       "title": "Required content present in all three languages (intro, education, subjects without grades, activities, projects, plans, privacy)",
       "status": "PASS",
       "detail": "",
-      "ms": 783
+      "ms": 776
     },
     {
       "id": "TC-20",
@@ -240,7 +240,7 @@
       "title": "Home page above the fold: name, intro, navigation (desktop) or menu button (phone) and language selector visible without scrolling",
       "status": "PASS",
       "detail": "phone check accepts the visible menu button as the navigation control",
-      "ms": 164
+      "ms": 151
     },
     {
       "id": "TC-21",
@@ -251,8 +251,8 @@
       ],
       "title": "Slow-4G emulation (1.6 Mbit/s, 150 ms RTT): every page <= 500 KB transferred and LCP <= 2.5 s",
       "status": "PASS",
-      "detail": "worst page 20 KB, worst LCP 448 ms",
-      "ms": 3505
+      "detail": "worst page 20 KB, worst LCP 436 ms",
+      "ms": 3479
     },
     {
       "id": "TC-22",
@@ -264,7 +264,7 @@
       "title": "Key-parity check passes and no ru/kk text is left identical to English (except an explicit allow-list of names and technical terms)",
       "status": "PASS",
       "detail": "",
-      "ms": 39
+      "ms": 41
     },
     {
       "id": "TC-23",
@@ -275,7 +275,7 @@
       "title": "sitemap.xml lists all 24 language pages and every listed URL exists",
       "status": "PASS",
       "detail": "25 URLs",
-      "ms": 78
+      "ms": 88
     },
     {
       "id": "TC-24",
@@ -287,7 +287,18 @@
       "title": "Repository hygiene: no secrets, no placeholders/lorem/TODO, no dependencies, no unused files, source files UTF-8",
       "status": "PASS",
       "detail": "35 files scanned",
-      "ms": 4
+      "ms": 3
+    },
+    {
+      "id": "TC-25",
+      "acs": [
+        "NFR-10",
+        "US-06"
+      ],
+      "title": "Printing / saving as PDF without scrolling shows all content (scroll-reveal sections are not left invisible)",
+      "status": "PASS",
+      "detail": "",
+      "ms": 4387
     }
   ]
 }

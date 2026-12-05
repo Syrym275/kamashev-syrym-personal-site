@@ -340,3 +340,8 @@ a:hover { text-decoration-thickness: 2px; }
 html:not(.js) .noscript-note { display: block; }
 html:not(.js) .contact-form { display: none; }
 html:not(.js) .menu-btn { display: none; } /* the menu toggle does nothing without JS; the links are already shown */
+
+/* Printing or saving as PDF must not leave scroll-reveal sections invisible. */
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
