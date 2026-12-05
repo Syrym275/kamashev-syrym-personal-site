@@ -1,0 +1,462 @@
+{
+  "lang": "en",
+  "htmlLang": "en",
+  "langName": "English",
+  "site": {
+    "name": "Syrym Kamashev",
+    "tagline": "Information Systems student and ML engineer"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuLabel": "Main navigation",
+    "langLabel": "Language",
+    "readMore": "Read more",
+    "externalNote": "opens in a new tab",
+    "noLink": "No public link",
+    "mainLabel": "Main content"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "subjects": "Subjects",
+    "activities": "Activities",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "footer": {
+    "rights": "© 2026 Syrym Kamashev",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "privacy": "Privacy"
+  },
+  "pages": {
+    "home": {
+      "title": "Syrym Kamashev: Information Systems student and ML engineer",
+      "description": "Personal website of Syrym Kamashev, a third-year Information Systems student at KBTU in Almaty who works in machine learning.",
+      "h1": "Syrym Kamashev",
+      "lead": "Information Systems student at KBTU and ML engineer",
+      "intro": "I am a third-year Information Systems student at the Kazakh-British Technical University in Almaty, and I work as an ML engineer at a scientific research centre. I am most interested in machine learning, statistics and data science.",
+      "ctaProjects": "View projects",
+      "ctaContact": "Contact me",
+      "cardsTitle": "Explore",
+      "cards": [
+        {
+          "page": "education",
+          "title": "Education",
+          "text": "KBTU, my major and my school."
+        },
+        {
+          "page": "subjects",
+          "title": "Subjects",
+          "text": "Every university course I have completed."
+        },
+        {
+          "page": "activities",
+          "title": "Activities",
+          "text": "Interests, achievements and life outside class."
+        },
+        {
+          "page": "projects",
+          "title": "Projects",
+          "text": "Machine learning and software projects."
+        }
+      ],
+      "plansTitle": "What comes next",
+      "plansText": "Graduate, work for a year, then apply for a master's degree abroad with a focus on data science.",
+      "plansLink": "Read my plans"
+    },
+    "education": {
+      "title": "Education: Syrym Kamashev",
+      "description": "Syrym Kamashev studies Information Systems at the Kazakh-British Technical University (KBTU) and graduated from Specialized Lyceum No. 126 in Almaty in 2024.",
+      "h1": "Education",
+      "intro": "My formal education so far.",
+      "items": [
+        {
+          "title": "University",
+          "lines": [
+            "Kazakh-British Technical University (KBTU), Almaty",
+            "School of Information Technology and Engineering",
+            "Bachelor's programme: Information Systems, third year"
+          ]
+        },
+        {
+          "title": "Previous school",
+          "lines": [
+            "Specialized Lyceum No. 126, Almaty",
+            "Graduated in 2024"
+          ]
+        },
+        {
+          "title": "Languages",
+          "lines": [
+            "English: IELTS 8.0, and a C1 course at KBTU",
+            "Russian and Kazakh: university courses (Professional Kazakh, level C2)"
+          ]
+        },
+        {
+          "title": "Current course",
+          "lines": [
+            "Astana Hub Tech Orda: cloud computing and machine-learning models on AWS (started in 2026)"
+          ]
+        }
+      ]
+    },
+    "subjects": {
+      "title": "Completed subjects: Syrym Kamashev",
+      "description": "The university courses Syrym Kamashev has completed at KBTU, grouped by topic, with a short description of each.",
+      "h1": "Completed subjects",
+      "intro": "These are all the courses I have completed at KBTU so far, grouped by topic. Descriptions are short and general; they do not list marks.",
+      "groups": [
+        {
+          "title": "Programming and software",
+          "items": [
+            {
+              "code": "CSCI1103",
+              "name": "Programming Principles I",
+              "text": "First course in programming: variables, control flow, functions and basic problem solving."
+            },
+            {
+              "code": "CSCI1204",
+              "name": "Programming Principles II",
+              "text": "Continues programming with larger programs, data handling and more structured code."
+            },
+            {
+              "code": "CSCI2105",
+              "name": "Algorithms and Data Structures",
+              "text": "Core data structures and algorithms, and how to compare their efficiency."
+            },
+            {
+              "code": "CSCI2106",
+              "name": "Object-Oriented Programming and Design",
+              "text": "Object-oriented concepts and how to design programs with classes and interfaces."
+            },
+            {
+              "code": "CSCI2104",
+              "name": "Databases",
+              "text": "Relational data modelling and querying with SQL."
+            },
+            {
+              "code": "INFT2205",
+              "name": "Web Development",
+              "text": "Building websites and web applications with HTML, CSS and JavaScript."
+            },
+            {
+              "code": "INFT1101",
+              "name": "Information and Communication Technologies",
+              "text": "Introduction to computing, information technologies and their use."
+            }
+          ]
+        },
+        {
+          "title": "Mathematics, statistics and machine learning",
+          "items": [
+            {
+              "code": "MAT1245",
+              "name": "Calculus 1",
+              "text": "Limits, derivatives and integrals of functions of one variable."
+            },
+            {
+              "code": "MAT1246",
+              "name": "Calculus 2",
+              "text": "Continues calculus with series and functions of several variables."
+            },
+            {
+              "code": "MATH1203",
+              "name": "Linear Algebra for Engineers",
+              "text": "Vectors, matrices and linear systems with engineering applications."
+            },
+            {
+              "code": "CSCI1102",
+              "name": "Discrete Structures",
+              "text": "Logic, sets, relations and counting, the mathematics behind computing."
+            },
+            {
+              "code": "STAT2201",
+              "name": "Statistics",
+              "text": "Probability and statistical methods for describing and analysing data."
+            },
+            {
+              "code": "CSCI3237",
+              "name": "Introduction to Machine Learning",
+              "text": "Basic machine-learning ideas: learning from data, models and evaluation."
+            }
+          ]
+        },
+        {
+          "title": "Systems and infrastructure",
+          "items": [
+            {
+              "code": "CSCI3115",
+              "name": "Computer Architecture",
+              "text": "How computers are organised: processors, memory and the hardware-software interface."
+            },
+            {
+              "code": "INFT2102",
+              "name": "IT Infrastructure and Computer Networks",
+              "text": "IT infrastructure and the basics of computer networks."
+            }
+          ]
+        },
+        {
+          "title": "Languages and humanities",
+          "items": [
+            {
+              "code": "LAN1199",
+              "name": "Foreign Language (English, Advanced, C1)",
+              "text": "Advanced English, taken over two terms."
+            },
+            {
+              "code": "LAN1119",
+              "name": "Russian Language",
+              "text": "University course in the Russian language."
+            },
+            {
+              "code": "LAN1176",
+              "name": "Professional Kazakh Language (C2)",
+              "text": "Kazakh for professional and academic use."
+            },
+            {
+              "code": "HUM1101",
+              "name": "History of Kazakhstan",
+              "text": "Overview of the history of Kazakhstan."
+            },
+            {
+              "code": "HUM1141",
+              "name": "Module of Socio-Political Knowledge",
+              "text": "Political science, sociology, cultural studies and psychology."
+            },
+            {
+              "code": "PHE108",
+              "name": "Physical Education",
+              "text": "Compulsory physical training, taken over two terms."
+            }
+          ]
+        }
+      ]
+    },
+    "activities": {
+      "title": "Interests and activities: Syrym Kamashev",
+      "description": "Interests, achievements, work and extracurricular activities of Syrym Kamashev.",
+      "h1": "Interests, achievements and activities",
+      "intro": "What I do outside the lecture hall.",
+      "sections": [
+        {
+          "title": "Interests",
+          "items": [
+            {
+              "title": "Basketball and the NBA",
+              "text": "I play basketball and watch three to four NBA games a week, often waking up around 5 a.m. for them."
+            },
+            {
+              "title": "Guitar",
+              "text": "I play the guitar. I am a little above beginner level."
+            },
+            {
+              "title": "Reading",
+              "text": "I read books about psychology, willpower, productivity and negotiation."
+            }
+          ]
+        },
+        {
+          "title": "Achievements",
+          "items": [
+            {
+              "title": "IELTS 8.0",
+              "text": "Overall band score of 8.0."
+            },
+            {
+              "title": "City English olympiad, 2024",
+              "text": "Won a city-level olympiad in English as a high-school student."
+            },
+            {
+              "title": "Tech Orda course (2026)",
+              "text": "Currently studying cloud computing and machine-learning models on AWS in the Astana Hub Tech Orda programme."
+            }
+          ]
+        },
+        {
+          "title": "Work and extracurricular activities",
+          "items": [
+            {
+              "title": "ML engineer",
+              "text": "I work as an ML engineer at a scientific research centre."
+            },
+            {
+              "title": "Volunteering",
+              "text": "Member of the Kazakhstan Volunteer League; I took part in a range of volunteer projects."
+            },
+            {
+              "title": "Fitness",
+              "text": "I go to the gym three times a week and lift weights to stay physically active."
+            }
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects: Syrym Kamashev",
+      "description": "Machine-learning and software projects by Syrym Kamashev: sleep staging from wearable data, an AI building controller, an education platform and a booking checker.",
+      "h1": "Projects",
+      "intro": "A selection of projects. I link only to repositories that are public.",
+      "items": [
+        {
+          "id": "wrist-sleep-staging",
+          "name": "Wrist sleep staging",
+          "kind": "Machine learning, individual project",
+          "summary": "Classifies 30-second sleep epochs into sleep stages using only data from a wrist-worn wearable: heart rate, accelerometer motion and step count. Labels come from overnight polysomnography.",
+          "details": [
+            "Data: the PhysioNet dataset of wrist-worn motion and heart rate with polysomnography labels.",
+            "Compares a Random Forest and LightGBM baseline with CNN+LSTM, bidirectional GRU with a CRF, a Transformer with a CRF and a two-stage hierarchical GRU.",
+            "Built with Python, PyTorch, scikit-learn and LightGBM in Jupyter notebooks."
+          ],
+          "tags": [
+            "Python",
+            "PyTorch",
+            "LightGBM",
+            "Time series"
+          ],
+          "url": "https://github.com/Syrym275/wrist-sleep-staging",
+          "linkLabel": "View on GitHub"
+        },
+        {
+          "id": "alma",
+          "name": "ALMA",
+          "kind": "Reinforcement learning, team project at work",
+          "summary": "An AI controller for building heating and cooling. It uses reinforcement learning to aim for better thermal comfort at similar energy use to a standard controller. It is a team project from my work.",
+          "details": [
+            "The code and the results are confidential, so they are not published here.",
+            "It was evaluated in simulation before any real-world trial."
+          ],
+          "tags": [
+            "Reinforcement learning",
+            "Control systems",
+            "HVAC"
+          ],
+          "url": null,
+          "linkLabel": null
+        },
+        {
+          "id": "edupath",
+          "name": "EduPath",
+          "kind": "Web application, AI platform",
+          "summary": "An AI-driven platform that helps students find universities and programmes where they can thrive, combining personality, interests, finances and the labour market.",
+          "details": [
+            "It is still in development and not yet publicly available.",
+            "The repository is private, so there is no public link."
+          ],
+          "tags": [
+            "Web application",
+            "AI",
+            "Education"
+          ],
+          "url": null,
+          "linkLabel": null
+        },
+        {
+          "id": "smart-campus",
+          "name": "Smart Campus Room Availability Checker",
+          "kind": "Course project",
+          "summary": "A small web prototype that tells whether a campus room can be booked for a chosen time slot. It uses fictional data and creates no real bookings.",
+          "details": [
+            "Rules checked: valid input, a start time in the future, a maximum duration of 120 minutes, no overlap with existing bookings, and blocked rooms.",
+            "Written in React and TypeScript with an automated test suite, a documented acceptance-criteria list and reviewed pull requests."
+          ],
+          "tags": [
+            "React",
+            "TypeScript",
+            "Testing"
+          ],
+          "url": "https://github.com/Syrym275/Smart-Campus-Room-Availability-Checker",
+          "linkLabel": "View on GitHub"
+        }
+      ]
+    },
+    "plans": {
+      "title": "Future plans: Syrym Kamashev",
+      "description": "Syrym Kamashev plans to graduate, work for about a year and then study for a master's degree abroad, with a career in data science.",
+      "h1": "Future plans",
+      "intro": "Where I am heading.",
+      "items": [
+        {
+          "title": "Next step",
+          "text": "Finish my bachelor's degree in Information Systems at KBTU."
+        },
+        {
+          "title": "Work",
+          "text": "Work for about a year after graduating to gain experience."
+        },
+        {
+          "title": "Master's degree",
+          "text": "Apply for a master's programme in Western Europe, the USA or Canada."
+        },
+        {
+          "title": "Career direction",
+          "text": "I want to work in data science. I am passionate about machine learning and statistics, and I have not yet decided between machine learning and data analysis."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact: Syrym Kamashev",
+      "description": "Contact Syrym Kamashev by email or through GitHub and LinkedIn. No phone number or address is published.",
+      "h1": "Contact",
+      "intro": "I do not publish a phone number or a home address. You can write to me with this form, which opens a draft in your own mail program, or use the links below.",
+      "form": {
+        "title": "Write a message",
+        "name": "Your name",
+        "email": "Your email",
+        "message": "Message",
+        "submit": "Open email draft",
+        "hint": "Nothing is sent to this website. The button opens a ready-to-send email in your mail program.",
+        "required": "Please fill in this field.",
+        "emailInvalid": "Please enter a valid email address, for example name@example.com.",
+        "summary": "Please correct the fields marked with an error.",
+        "subjectPrefix": "Message from the website",
+        "bodyName": "Name",
+        "bodyEmail": "Email"
+      },
+      "other": {
+        "title": "Other ways to reach me",
+        "email": "Email",
+        "emailNote": "(replace (at) with @)",
+        "github": "GitHub",
+        "linkedin": "LinkedIn"
+      }
+    },
+    "privacy": {
+      "title": "Privacy: Syrym Kamashev",
+      "description": "What this website publishes and collects: no cookies, no trackers, and one language preference stored on your device.",
+      "h1": "Privacy statement",
+      "intro": "Short and plain.",
+      "sections": [
+        {
+          "title": "What is published",
+          "text": "My name, my studies, my school, the courses I completed (without marks), my interests, achievements, projects and plans. I do not publish my student ID, phone number, home address, grades or documents."
+        },
+        {
+          "title": "What is collected",
+          "text": "Nothing is collected by this website. There are no cookies, no analytics and no third-party scripts, fonts or images."
+        },
+        {
+          "title": "What is stored on your device",
+          "text": "One value, your chosen language (en, ru or kk), is saved in your browser's local storage so that the site can open in your language next time. You can clear it in your browser settings."
+        },
+        {
+          "title": "Contact data",
+          "text": "The contact form does not send anything to this website. When you press the button, your own mail program opens with a draft. The message is sent only if you send it, and then it reaches me by email."
+        },
+        {
+          "title": "Hosting",
+          "text": "The site is hosted on the free plan of InfinityFree. The host may keep technical server logs, such as IP addresses, under its own policy."
+        }
+      ]
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "This page does not exist. Choose a language to go to the home page."
+    }
+  }
+}
