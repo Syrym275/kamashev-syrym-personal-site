@@ -3,18 +3,18 @@ Severity: critical = site unusable or a requirement broken on every page; major 
 
 | ID | Defect | Origin | Found by | Fixed in | Severity |
 |---|---|---|---|---|---|
-| D-01 | CSS and JS returned 404 on all 24 language pages (`assetsBase` was `..`, so pages asked for `/css/site.css`); pages were unstyled and had no script | Bolt.new | TC-04, TC-16 (baseline) | 78413f8 | critical |
-| D-02 | Language-switcher links were relative to the wrong folder (`/en/` → `/en/ru/`, a 404) | Bolt.new | TC-01, TC-18 | 78413f8 | critical |
-| D-03 | Root page did not fall back to English for an unsupported browser language (AC-04) | Bolt.new | TC-02 | 78413f8 | major |
-| D-04 | Without JavaScript the contact form was usable and a submit sent name, email and message to the server in the URL (breaks "nothing is sent") | Bolt.new | TC-17 | 867b101 | major |
-| D-05 | Mail address was a literal in `site.js` instead of `src/config.mjs` (Bolt reported this itself as a deviation) | Bolt.new | code review | 867b101 | minor |
-| D-06 | Header row wider than 320 px; the Russian h1 word «конфиденциальности» (327 px) overflowed a 288 px column | Bolt.new | TC-09 | 78413f8 | major |
-| D-07 | Card titles, footer links, brand and stand-alone links were about 20 px high (AC-15 asks for 44 px) | Bolt.new | TC-11 | 78413f8 | major |
-| D-08 | A dead "Open menu" button was shown on phones without JavaScript | Bolt.new | screenshot review, then TC-17 | 78413f8 | minor |
-| D-09 | Printing or saving as PDF without scrolling left 3 of 4 scroll-reveal sections invisible | Bolt.new | review, then TC-25 | 9c790ac | minor |
-| D-10 | Dev server (`scripts/serve.mjs`) served files from a sibling folder whose name starts with `site` (prefix check) and listened on all interfaces; dev-only, never deployed | Bolt.new | code review, shown with curl | a51d3ad | low |
-| D-11 | Dead code and files: unused `__this__` branch, unused mime types, empty `package-lock.json` named "project" | Bolt.new | code review | a51d3ad | trivial |
-| D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (removed as an NDA precaution, restored later at the author's request) | Claude (content drafting) | fact check of every sentence against the author's facts | 65b363e | major |
+| D-01 | CSS and JS returned 404 on all 24 language pages (`assetsBase` was `..`, so pages asked for `/css/site.css`); pages were unstyled and had no script | Bolt.new | TC-04, TC-16 (baseline) | 991178b | critical |
+| D-02 | Language-switcher links were relative to the wrong folder (`/en/` → `/en/ru/`, a 404) | Bolt.new | TC-01, TC-18 | 991178b | critical |
+| D-03 | Root page did not fall back to English for an unsupported browser language (AC-04) | Bolt.new | TC-02 | 991178b | major |
+| D-04 | Without JavaScript the contact form was usable and a submit sent name, email and message to the server in the URL (breaks "nothing is sent") | Bolt.new | TC-17 | 260fd55 | major |
+| D-05 | Mail address was a literal in `site.js` instead of `src/config.mjs` (Bolt reported this itself as a deviation) | Bolt.new | code review | 260fd55 | minor |
+| D-06 | Header row wider than 320 px; the Russian h1 word «конфиденциальности» (327 px) overflowed a 288 px column | Bolt.new | TC-09 | 991178b | major |
+| D-07 | Card titles, footer links, brand and stand-alone links were about 20 px high (AC-15 asks for 44 px) | Bolt.new | TC-11 | 991178b | major |
+| D-08 | A dead "Open menu" button was shown on phones without JavaScript | Bolt.new | screenshot review, then TC-17 | 991178b | minor |
+| D-09 | Printing or saving as PDF without scrolling left 3 of 4 scroll-reveal sections invisible | Bolt.new | review, then TC-25 | 319d289 | minor |
+| D-10 | Dev server (`scripts/serve.mjs`) served files from a sibling folder whose name starts with `site` (prefix check) and listened on all interfaces; dev-only, never deployed | Bolt.new | code review, shown with curl | bfaaab0 | low |
+| D-11 | Dead code and files: unused `__this__` branch, unused mime types, empty `package-lock.json` named "project" | Bolt.new | code review | bfaaab0 | trivial |
+| D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (removed as an NDA precaution, restored later at the author's request) | Claude (content drafting) | fact check of every sentence against the author's facts | ae2d548 | major |
 | D-13 | **Open / unverified:** a very long message in Russian or Kazakh may exceed the URL length that some mail programs accept for a `mailto:` link (percent-encoding makes Cyrillic about 6 times longer) | design limit | review | – | low; checked by hand in M-03 |
 
 ## 5. Manual tests (to be run on the public site)
