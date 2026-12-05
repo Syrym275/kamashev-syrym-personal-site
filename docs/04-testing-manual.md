@@ -18,18 +18,18 @@ Severity: critical = site unusable or a requirement broken on every page; major 
 | D-13 | **Open / unverified:** a very long message in Russian or Kazakh may exceed the URL length that some mail programs accept for a `mailto:` link (percent-encoding makes Cyrillic about 6 times longer) | design limit | review | – | low; checked by hand in M-03 |
 
 ## 5. Manual tests (to be run on the public site)
-Result column is filled in after the run; see the report for screenshots and the tester's notes. The tester is a person other than the author; their name appears only in the report, with their consent.
+Result column is filled in after each run; the report has the screenshots and the tester's notes. A first live-site check of 25 pages, assets, the 404 page and the sitemap was run from the browser pane (`tests/results/deployed-browser-check.json`); it is not the full automated suite. The tester is a person other than the author; their name appears only in the report, with their consent.
 
 | ID | Test | Result |
 |---|---|---|
 | M-01 | On a real phone (Chrome or Safari): open the public URL, check the root redirect, switch EN/RU/KK on three different pages, open and close the menu, scroll the whole page | pending |
-| M-02 | Browser shows a valid HTTPS padlock; open the `http://` address and note whether it redirects | pending |
-| M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client); try a long message (~800 characters) in Russian and note any truncation (D-13) | pending |
+| M-02 | Browser shows a valid HTTPS padlock; open the `http://` address and note whether it redirects | **Pass** (5 Dec, 21:40): padlock shown (S1); the `http://` address jumps to `https://` automatically |
+| M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client); try a long message (~800 characters) in Russian and note any truncation (D-13) | **Partly done** (5 Dec, 21:45): English contact page, valid submit opened a Microsoft Outlook draft addressed to the published address (S7a) and the message arrived in Gmail with the typed name, e-mail and text (S7b). Russian, Kazakh and the long-message case still to do |
 | M-04 | Click every external link (GitHub profile, wrist-sleep-staging, Smart Campus, LinkedIn) from the public site in a private window; each opens without signing in | pending |
 | M-05 | Firefox and Safari (desktop or iOS) smoke test: language switching on three pages, menu, form validation message, Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | pending |
 | M-06 | A Kazakh-speaking reader reads all Kazakh pages and lists corrections; the author applies or rejects each one | pending |
 | M-07 | User test with a second person (script below) | pending |
-| M-08 | Screenshots of the public site: desktop and phone, in all three languages | pending |
+| M-08 | Screenshots of the public site: desktop and phone, in all three languages | **Done** (S1–S4, S7a, S7b, S8 in `docs/screenshots/`; desktop in all three languages, one phone view; phone menu and phone form errors were not captured) |
 
 ### User test script (M-07), about 10 minutes, on the tester's own phone
 1. "Open this address. What is this site about?" (expect: author name and role found in under 10 s)
