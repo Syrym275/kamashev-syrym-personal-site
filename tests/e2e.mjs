@@ -2,6 +2,7 @@
 //
 //   node tests/e2e.mjs                       # against http://localhost:8080 (npm start)
 //   BASE_URL=https://example.test node tests/e2e.mjs --label deployed
+//   node tests/e2e.mjs --only TC-01,TC-17      # run selected tests
 //
 // Needs Playwright (Chromium) and axe-core. They are test tools only and are
 // deliberately NOT listed in package.json (the site itself has no dependencies):
@@ -32,7 +33,9 @@ const langOf = (u) => u.split('/')[1];
 const content = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(root, 'content', `${l}.json`), 'utf8'))]));
 
 const results = [];
+const only = (() => { const i = process.argv.indexOf('--only'); return i > -1 ? process.argv[i + 1].split(',') : null; })();
 async function test(id, acs, title, fn) {
+  if (only && !only.includes(id)) return;
   const problems = [];
   const fail = (m) => { if (problems.length < 12) problems.push(m); else if (problems.length === 12) problems.push('… more'); };
   const t0 = Date.now();
@@ -339,7 +342,8 @@ await test('TC-12', ['AC-16', 'US-07'], 'Keyboard: first Tab shows the skip link
 await test('TC-13', ['AC-17', 'NFR-03'], 'axe-core WCAG 2.x A/AA scan (light and dark): 0 serious or critical violations on every page; all images have alt', async (fail) => {
   let minor = 0;
   for (const scheme of ['light', 'dark']) {
-    const page = await newPage({ scheme });
+    // reduced motion: no fade-in is running, so axe measures final colours and also sees below-the-fold content
+    const page = await newPage({ scheme, motion: 'reduce' });
     for (const u of [...ALL_PAGES, '/404.html']) {
       await go(page, u);
       await page.evaluate(axeSource);
@@ -416,19 +420,21 @@ await test('TC-16', ['AC-21', 'AC-22', 'NFR-04', 'NFR-05'], 'All requests are sa
 
 // ---------- TC-17 no JavaScript ----------
 await test('TC-17', ['AC-24', 'NFR-10'], 'JavaScript disabled: content and navigation are visible and readable; the contact form cannot leak typed data', async (fail) => {
-  const page = await newPage({ js: false });
+  const page = await newPage({ js: false, viewport: { width: 390, height: 844 } }); // phone width: the menu button is only shown there
   for (const u of LANG_PAGES) {
     await go(page, u);
     const v = await page.evaluate(() => ({
       h1: document.querySelector('h1')?.innerText || '',
       navLinks: [...document.querySelectorAll('#site-nav a')].filter((a) => a.getBoundingClientRect().width > 0).length,
       hiddenReveal: [...document.querySelectorAll('.reveal')].filter((e) => getComputedStyle(e).opacity !== '1').length,
+      menuBtn: (() => { const b = document.querySelector('.menu-btn'); return !!b && b.getBoundingClientRect().width > 0; })(),
       text: document.querySelector('main').innerText.length,
       form: (() => { const f = document.getElementById('contact-form'); return f ? { shown: f.getBoundingClientRect().height > 0, action: f.getAttribute('action'), method: f.method } : null; })(),
     }));
     if (!v.h1) fail(`${u}: no h1`);
     if (v.navLinks < 7) fail(`${u}: only ${v.navLinks} nav links visible`);
     if (v.hiddenReveal) fail(`${u}: ${v.hiddenReveal} sections invisible without JS`);
+    if (v.menuBtn) fail(`${u}: dead menu button shown without JS`);
     if (v.text < 100) fail(`${u}: main text too short (${v.text})`);
     if (v.form && v.form.shown) fail(`${u}: form is usable without JS and would submit typed data in the URL (${v.form.method.toUpperCase()} ${v.form.action})`);
   }
