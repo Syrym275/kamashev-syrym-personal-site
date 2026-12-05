@@ -570,9 +570,9 @@ await test('TC-23', ['AC-05', 'FR-12'], 'sitemap.xml lists all 24 language pages
 await test('TC-24', ['AC-22', 'NFR-05', 'NFR-07'], 'Repository hygiene: no secrets, no placeholders/lorem/TODO, no dependencies, no unused files, source files UTF-8', async (fail) => {
   const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (['.git', 'node_modules', 'results', '.bolt'].includes(n)) return []; return statSync(p).isDirectory() ? walk(p) : [p]; });
   const files = walk(root).filter((p) => /\.(mjs|js|json|html|css|md|svg|txt|py)$/.test(p) && !p.includes('/site/') && !p.includes('package-lock') && !p.endsWith('tests/e2e.mjs'));
-  const re = [[/(api[_-]?key|secret|password|passwd|token|BEGIN (RSA|PRIVATE))\s*[:=]\s*['"][^'"]{6,}/i, 'secret-like assignment'], [/lorem ipsum|your name here|example\.com\/your|\bTODO\b|\bFIXME\b|\bXXX\b|placeholder text/i, 'placeholder/TODO'], [/AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}/, 'token pattern'], [/24B031832/, 'student ID']];
+  const re = [[/(api[_-]?key|secret|password|passwd|token|BEGIN (RSA|PRIVATE))\s*[:=]\s*['"][^'"]{6,}/i, 'secret-like assignment'], [/lorem ipsum|your name here|example\.com\/your|\bTODO\b|\bFIXME\b|\bXXX\b|placeholder text/i, 'placeholder/TODO'], [/AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}/, 'token pattern'], [/\b\d{2}[BMD]\d{6}\b/, 'student ID (format 24B000000)']];
   for (const f of files) {
-    if (/docs\/|AGENTS|README|ai\/|tests\//.test(f.replace(root, '')) && !/(content|src|templates|assets)\//.test(f.replace(root, ''))) { const t = readFileSync(f, 'utf8'); if (/24B031832/.test(t)) fail(`${f.replace(root, '')}: student ID in repo docs`); continue; }
+    if (/docs\/|AGENTS|README|ai\/|tests\//.test(f.replace(root, '')) && !/(content|src|templates|assets)\//.test(f.replace(root, ''))) { const t = readFileSync(f, 'utf8'); if (/\b\d{2}[BMD]\d{6}\b/.test(t)) fail(`${f.replace(root, '')}: student ID in repo docs`); continue; }
     const t = readFileSync(f, 'utf8');
     for (const [r, n] of re) if (r.test(t)) fail(`${f.replace(root, '')}: ${n}`);
   }
