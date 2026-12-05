@@ -22,7 +22,7 @@ Author: Syrym Kamashev. All commits are authored by the author's GitHub account;
 | E2 | Requirements | Claude Sonnet 5.5 | 5 Dec | Requirements, stories, Given/When/Then, backlog | `docs/01-requirements.md` (14 FR, 10 NFR, 10 US, 26 AC) | 7 NFRs were not covered by any story | added US-10, AC-22..26 | ID checker, checkpoint log |
 | E3 | Design | Claude Sonnet 5.5 | 5 Dec | Sitemap, wireframes, Mermaid diagrams, decisions | `docs/03-design.md`, `docs/diagrams`, `docs/wireframes` | checkpoint-2 log contained a plan that never existed; wireframe text overlapped | log corrected; wireframe re-exported | rendered diagrams reviewed |
 | E4 | Content and privacy | Claude Sonnet 5.5 | 5 Dec | Content inventory, privacy classification, 3-language content from the author's facts | `docs/02-content-privacy.md`, `content/*.json` | NDA-covered figures committed by mistake; later, unsupported claims found (D-12) | history rewritten; NDA details removed; claims removed | key-parity check, line-by-line fact check, TC-08 |
-| E5 | Implementation | Bolt.new | 5 Dec | Generate the first site from the repository (`ai/prompt-01-initial.md`) | all of `src/`, `templates/`, `assets/`, `scripts/` | attempt 1 stopped at the free-token limit; output had defects D-01..D-11 | see defect log | commit e98a680 keeps the first output unmodified |
+| E5 | Implementation | Bolt.new | 5 Dec | Generate the first site from the repository (`ai/prompt-01-initial.md`) | all of `src/`, `templates/`, `assets/`, `scripts/` | attempt 1 stopped at the free-token limit; output had defects D-01..D-11 | see defect log | commit 54f8740 keeps the first output unmodified |
 | E6 | Testing | Claude Sonnet 5.5 | 5 Dec | Write an automated suite from the acceptance criteria and run it on the unmodified output | `tests/e2e.mjs` (26 tests) | first run: 11 of 24 passed; 3 test false positives, 1 timing flake, 1 weak test | tests corrected (see `docs/04-testing.md`) | baseline and final result files |
 | E7 | Debugging | Claude Sonnet 5.5 | 5 Dec | Find root causes of the failures and fix them minimally | fixes for D-01..D-09 | one initial hypothesis was wrong (the axe contrast failures were a timing artefact, not a colour problem) | each fix re-tested; failing-first proofs for TC-17 and TC-25 | `tests/results/run3-after-all-fixes.json` |
 | E8 | Review | Claude Sonnet 5.5 reviewing Bolt's code | 5 Dec | Review all source for security, privacy, accessibility, dead code, claims | findings F-1..F-12 below | one finding class unverifiable here (mail clients) | D-10, D-11, D-12 fixed; D-13 recorded | each finding reproduced or checked, section 5 |
@@ -43,7 +43,7 @@ The full prompts and complete responses of these exchanges are in `03_AI_Evidenc
 3. *Claude: site content.* Sentences that went beyond the author's facts were reduced to what the author stated (D-12).
 
 **Rejected**
-1. *Bolt: `package-lock.json`.* Not used: it listed no packages (`"packages": {}`), carried the generic name "project", and the site has no dependencies. Removed in e5d9101.
+1. *Bolt: `package-lock.json`.* Not used: it listed no packages (`"packages": {}`), carried the generic name "project", and the site has no dependencies. Removed in a51d3ad.
 2. *Bolt: `.bolt/memory.md` project memory file.* Not committed: it is the tool's internal state and duplicates AGENTS.md; excluded with `.gitignore`.
 
 ## 5. Review findings and how each was verified

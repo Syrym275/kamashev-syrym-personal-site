@@ -40,11 +40,11 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 - The author decided on no login for this release (backlog B-11 stays "Won't this release").
 
 ## Checkpoint 3: prototype (iteration 1)
-**Review method:** the first Bolt.new output was committed unmodified (e98a680), built from the current content, opened in a browser at desktop and phone width, and run through a new automated suite (`tests/e2e.mjs`) before any change.
+**Review method:** the first Bolt.new output was committed unmodified (54f8740), built from the current content, opened in a browser at desktop and phone width, and run through a new automated suite (`tests/e2e.mjs`) before any change.
 
 **Findings:** 11 of 24 tests passed. The pages were unstyled because CSS and JS returned 404 on all language pages; the language switcher led to non-existent URLs; the root page did not fall back to English; without JavaScript the form would send typed data in the URL. Details: `docs/04-testing.md`, defects D-01..D-04.
 
-**Changes made after the checkpoint:** the root causes were fixed (c057928, d30ab52) and the suite re-run.
+**Changes made after the checkpoint:** the root causes were fixed (78413f8, 867b101) and the suite re-run.
 
 ## Checkpoint 4: quality (iteration 2)
 **Review method:** after the fixes, a second pass: 320 px, dark mode, print and no-JS screenshots; a code review of all source files; a sentence-by-sentence check of the content against the author's facts; traceability from every acceptance criterion to a test.
