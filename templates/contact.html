@@ -2,7 +2,10 @@
 <p class="intro">{{p.intro}}</p>
 <section class="panel reveal">
   <h2>{{p.form.title}}</h2>
+  <p class="noscript-note">{{p.form.noJs}}</p>
   <form id="contact-form" class="contact-form" action="contact.html" method="get" novalidate
+    data-mail-user="{{emailUser}}"
+    data-mail-domain="{{emailDomain}}"
     data-required="{{p.form.required}}"
     data-email-invalid="{{p.form.emailInvalid}}"
     data-summary="{{p.form.summary}}"

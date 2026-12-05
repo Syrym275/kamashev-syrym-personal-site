@@ -67,6 +67,7 @@
   var subjectPrefix = form.dataset.subject || '';
   var bodyName = form.dataset.bodyName || '';
   var bodyEmail = form.dataset.bodyEmail || '';
+  var mailTo = (form.dataset.mailUser || '') + '@' + (form.dataset.mailDomain || '');
 
   var fields = {
     name: doc.getElementById('cf-name'),
@@ -124,7 +125,7 @@
     var body = bodyName + ': ' + fields.name.value.trim() + '\n' +
                bodyEmail + ': ' + fields.email.value.trim() + '\n\n' +
                fields.message.value.trim();
-    var href = 'mailto:kamashevsyrym@gmail.com' +
+    var href = 'mailto:' + mailTo +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
     window.location.href = href;

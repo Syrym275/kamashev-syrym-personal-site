@@ -411,6 +411,7 @@
         "message": "Message",
         "submit": "Open email draft",
         "hint": "Nothing is sent to this website. The button opens a ready-to-send email in your mail program.",
+        "noJs": "The mail-draft form needs JavaScript. Please turn it on, or use the contact links below.",
         "required": "Please fill in this field.",
         "emailInvalid": "Please enter a valid email address, for example name@example.com.",
         "summary": "Please correct the fields marked with an error.",
