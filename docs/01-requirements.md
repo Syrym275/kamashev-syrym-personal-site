@@ -67,14 +67,15 @@ Project: personal website of Syrym Kamashev, KBTU Software Engineering student. 
 | Story | As a ... I want ... so that ... |
 |---|---|
 | US-01 | visitor, to see who the author is immediately, so that I know I am on the right site (FR-01) |
-| US-02 | Kazakh- or Russian-speaking visitor, to switch language on any page and stay on the same page, so that I never get lost (FR-09, FR-12) |
+| US-02 | Kazakh- or Russian-speaking visitor, to switch language on any page and stay on the same page, so that I never get lost (FR-09, FR-12, NFR-02) |
 | US-03 | recruiter, to read education and subjects, so that I can judge the author's background (FR-02, FR-03, FR-04, FR-06) |
 | US-04 | visitor, to browse projects with safe links, so that I can see evidence of skills (FR-05) |
 | US-05 | visitor, to contact the author through a form that explains problems clearly, so that I can reach out without exposing data (FR-07, FR-10) |
-| US-06 | mobile visitor, to use the site comfortably on a phone, so that I can read it anywhere (NFR-01, FR-11) |
+| US-06 | mobile visitor, to use the site comfortably on a phone, so that I can read it anywhere (NFR-01, NFR-06, FR-11) |
 | US-07 | keyboard or screen-reader user, to navigate with assistive technology, so that the site is usable for me (NFR-03, FR-14) |
-| US-08 | visitor who follows a wrong link, to see a clear 404 page, so that I can get back (FR-13) |
-| US-09 | privacy-conscious visitor, to read what the site publishes and collects, so that I can trust it (FR-08, NFR-04) |
+| US-08 | visitor who follows a wrong link, to see a clear 404 page, so that I can get back (FR-13, NFR-10) |
+| US-09 | privacy-conscious visitor, to read what the site publishes and collects and to be served over HTTPS, so that I can trust it (FR-08, NFR-04, NFR-05) |
+| US-10 | author and maintainer, to keep all text in one place per language and to have the site work across browsers and without JavaScript, so that I can update and trust it (NFR-07, NFR-08, NFR-09, NFR-10) |
 
 | AC | Story | Given / When / Then |
 |---|---|---|
@@ -99,21 +100,26 @@ Project: personal website of Syrym Kamashev, KBTU Software Engineering student. 
 | AC-19 | US-08 | **Given** an unknown URL **When** the host shows the 404 page **Then** it explains the problem and links to the home page in each language. |
 | AC-20 | US-09 | **Given** the privacy page **When** I read it **Then** it lists what is published, states that no cookies or trackers are used and explains how contact data is handled. |
 | AC-21 | US-09 | **Given** any page **When** it loads **Then** all requests go to the site's own origin (no third-party requests). |
+| AC-22 | US-09 | **Given** the public URL **When** I open it **Then** it is served over HTTPS with a valid certificate, every page carries a Content-Security-Policy `<meta>` and no secret appears in the repository. |
+| AC-23 | US-10 | **Given** the three content files **When** the key-parity check runs **Then** all have identical keys and no value is empty, a placeholder or untranslated. |
+| AC-24 | US-10 | **Given** JavaScript is disabled **When** I open any page **Then** all text content and the navigation links are present and readable. |
+| AC-25 | US-10 | **Given** Chromium, Firefox and WebKit **When** I run the navigation and language-switching smoke test **Then** it passes in all three. |
+| AC-26 | US-06 | **Given** a page load on an emulated mid-range mobile connection **When** I measure it **Then** the page transfers at most 500 KB and the largest content appears within 2.5 s. |
 
 ## 5. Prioritized backlog and iterations
 
 | Item | Covers | Priority | Iteration |
 |---|---|---|---|
-| B-01 Template, shared navigation, footer, skip link, language-folder structure | FR-09, FR-11, FR-12 | Must | 1 |
-| B-02 Content files for 3 languages and key-parity check | FR-01 to FR-06, NFR-07, NFR-09 | Must | 1 |
-| B-03 Home, education, subjects, activities, projects pages | FR-01 to FR-05 | Must | 1 |
+| B-01 Template, shared navigation, footer, skip link, language-folder structure | FR-09, FR-11, FR-12, NFR-02 | Must | 1 |
+| B-02 Content files for 3 languages and key-parity check | FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, NFR-07, NFR-09 | Must | 1 |
+| B-03 Home, education, subjects, activities, projects pages | FR-01, FR-02, FR-03, FR-04, FR-05, NFR-04 | Must | 1 |
 | B-04 Contact page, form validation in 3 languages | FR-07, FR-10 | Must | 1 |
-| B-05 Privacy page, responsive layout | FR-08, NFR-01 | Must | 1 |
-| B-06 Plans page, 404 page | FR-06, FR-13 | Should | 2 |
+| B-05 Privacy page, responsive layout | FR-08, NFR-01, NFR-06 | Must | 1 |
+| B-06 Plans page, 404 page | FR-06, FR-13, NFR-10 | Should | 2 |
 | B-07 Accessibility fixes from axe and manual review | NFR-03 | Must | 2 |
-| B-08 Tests, traceability, user test, security review | all ACs | Must | 2 |
+| B-08 Tests, traceability, user test, security review, cross-browser run | AC-01 to AC-26; NFR-08, NFR-10 | Must | 2 |
 | B-09 Reveal animations with reduced-motion support | FR-14 | Could | 2 |
-| B-10 Deployment to InfinityFree, deployed-site checks, release tag | NFR-05, AC-21 | Must | 2 |
+| B-10 Deployment to InfinityFree, deployed-site checks, release tag | NFR-05, NFR-06, AC-21, AC-22 | Must | 2 |
 | B-11 Authentication (optional) | none | Won't (this release) | none |
 
 **Iteration 1 (Saturday 5 December):** requirements, content, design, first generated site, first tests. **Iteration 2 (Sunday 6 December):** quality fixes, agentic review, user test, deployment, evidence and reflection. What changed after each checkpoint is recorded in `docs/checkpoints.md`.
