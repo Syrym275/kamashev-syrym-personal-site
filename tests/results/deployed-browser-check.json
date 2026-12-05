@@ -1,0 +1,26 @@
+{
+  "label": "deployed-browser-check",
+  "what": "Live-site checks run from inside the built-in browser pane (fetch from the page itself), because the build sandbox cannot reach the host. This is NOT the full Playwright suite.",
+  "url": "https://kamashev-syrym.freedev.app/",
+  "date": "2026-12-05T20:15:00+05:00",
+  "protocol": "https (page loaded without certificate warning)",
+  "pages_checked": 25,
+  "non_200": [],
+  "lang_attribute_wrong": [],
+  "pages_without_csp_meta": [],
+  "hreflang_urls_off_host": 0,
+  "assets": {
+    "/assets/css/site.css": "200 text/css",
+    "/assets/js/site.js": "200 application/javascript",
+    "/assets/js/root.js": "200 application/javascript",
+    "/assets/img/favicon.svg": "200 image/svg+xml",
+    "/sitemap.xml": "200 application/xml",
+    "/404.html": "200 text/html"
+  },
+  "unknown_url": { "status": 404, "trilingual_404_page": true },
+  "sitemap": { "urls": 25, "all_on_this_host": true },
+  "language_switcher_hrefs_sample": { "/en/": "../en/ ../ru/ ../kk/", "/kk/contact.html": "../en/contact.html ../ru/contact.html ../kk/contact.html" },
+  "root_redirect": "opened / in a browser with Russian language, landed on /ru/",
+  "third_party_requests": "none seen in the pane's request list (all same-origin)",
+  "notes": "Direct request for /.htaccess gets an empty response (not served). The two console errors are the deliberate probes for /no-such-page.html and /.htaccess. HTTP to HTTPS behaviour and Firefox/Safari are manual checks (M-02, M-05)."
+}
