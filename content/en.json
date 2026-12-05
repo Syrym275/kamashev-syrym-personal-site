@@ -269,12 +269,8 @@
               "text": "Overall band score of 8.0."
             },
             {
-              "title": "City English olympiad, 2024",
-              "text": "Took part in the city-level English olympiad."
-            },
-            {
               "title": "Tech Orda course (2026)",
-              "text": "Currently studying cloud computing and machine-learning models on AWS in the Astana Hub Tech Orda programme."
+              "text": "Currently studying cloud computing and machine-learning models on AWS in the Astana Hub Tech Orda programme. It is a 7-month course."
             }
           ]
         },
@@ -328,7 +324,8 @@
           "kind": "Reinforcement learning, team project at work",
           "summary": "An AI controller for building heating and cooling. It uses reinforcement learning to aim for better thermal comfort at similar energy use to a standard controller. It is a team project from my work.",
           "details": [
-            "The code and the results are confidential, so they are not published here."
+            "The code and the results are confidential, so they are not published here.",
+            "It was evaluated in simulation before any real-world trial."
           ],
           "tags": [
             "Reinforcement learning",

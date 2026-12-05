@@ -36,7 +36,8 @@ Every visible text lives in `content/en.json`, `content/ru.json` and `content/kk
 | Previous school (name, city, graduation year 2024) | Public | published; the author chose to publish it |
 | Course titles | Public | published, without marks |
 | Interests, achievements, extracurriculars, plans | Public | published |
-| IELTS 8.0 and olympiad result | Public | published as text only, no certificate image |
+| IELTS 8.0 | Public | published as text only, no certificate image |
+| City English olympiad (2024) | Omitted | author decided not to publish it (5 Dec 2026) |
 | Project descriptions, public repository links | Public | published |
 | GitHub and LinkedIn profile links, one email address | Public | published; email shown as `name (at) domain` text and assembled in the page script |
 | Employer name | Omitted | the site says "a scientific research centre" without a name |

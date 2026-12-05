@@ -14,7 +14,7 @@ Severity: critical = site unusable or a requirement broken on every page; major 
 | D-09 | Printing or saving as PDF without scrolling left 3 of 4 scroll-reveal sections invisible | Bolt.new | review, then TC-25 | 2dce51a | minor |
 | D-10 | Dev server (`scripts/serve.mjs`) served files from a sibling folder whose name starts with `site` (prefix check) and listened on all interfaces; dev-only, never deployed | Bolt.new | code review, shown with curl | e5d9101 | low |
 | D-11 | Dead code and files: unused `__this__` branch, unused mime types, empty `package-lock.json` named "project" | Bolt.new | code review | e5d9101 | trivial |
-| D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (NDA caution) | Claude (content drafting) | fact check of every sentence against the author's facts | 65d7e6e | major |
+| D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (removed as an NDA precaution, restored later at the author's request) | Claude (content drafting) | fact check of every sentence against the author's facts | 65d7e6e | major |
 | D-13 | **Open / unverified:** a very long message in Russian or Kazakh may exceed the URL length that some mail programs accept for a `mailto:` link (percent-encoding makes Cyrillic about 6 times longer) | design limit | review | – | low; checked by hand in M-03 |
 
 ## 5. Manual tests (to be run on the public site)
