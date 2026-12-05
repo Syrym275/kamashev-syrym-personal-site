@@ -1,6 +1,6 @@
 # T1. Requirements baseline and Agile plan
 
-Project: personal website of Syrym Kamashev, KBTU Software Engineering student. Languages: English (EN), Russian (RU), Kazakh (KK).
+Project: personal website of Syrym Kamashev, KBTU Information Systems student (School of IT and Engineering, 3rd year bachelor's). Languages: English (EN), Russian (RU), Kazakh (KK).
 
 ## 1. Audience, goals, scope, constraints, risks, exclusions
 
@@ -80,7 +80,7 @@ Project: personal website of Syrym Kamashev, KBTU Software Engineering student. 
 | AC | Story | Given / When / Then |
 |---|---|---|
 | AC-01 | US-01 | **Given** I open `/en/` on a 1280×720 or 390×844 screen **When** the page loads **Then** the author's name, a one-sentence introduction, the main navigation and the language selector are visible without scrolling. |
-| AC-02 | US-01 | **Given** the home page **When** I read the introduction **Then** it states that the author studies Software Engineering at KBTU and contains no unverifiable claims. |
+| AC-02 | US-01 | **Given** the home page **When** I read the introduction **Then** it states that the author studies Information Systems at KBTU and contains no unverifiable claims. |
 | AC-03 | US-02 | **Given** I am on any page in language X **When** I choose language Y **Then** I arrive at the same page in Y and the `<html lang>` attribute equals Y. |
 | AC-04 | US-02 | **Given** I previously chose a language **When** I open the site root **Then** I am taken to that language; if none was chosen, to the browser language when supported, otherwise to English. |
 | AC-05 | US-02 | **Given** any page **When** I inspect its head **Then** it has a title and description in its language, `hreflang` links to the other two languages and UTF-8 declared. |

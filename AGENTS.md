@@ -1,7 +1,7 @@
 # AGENTS.md: instructions for AI coding agents
 
 ## Scope
-A personal website for one KBTU Software Engineering student, in **English (`en`), Russian (`ru`) and Kazakh (`kk`)**.
+A personal website for one KBTU Information Systems student (School of IT and Engineering, 3rd year), in **English (`en`), Russian (`ru`) and Kazakh (`kk`)**.
 Static output only: HTML, CSS and vanilla JavaScript. The host (InfinityFree free plan) cannot run Node.js.
 No login, no database, no server code, no third-party scripts, fonts, trackers or cookies.
 

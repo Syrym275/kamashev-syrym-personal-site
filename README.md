@@ -1,6 +1,6 @@
 # Personal website of Syrym Kamashev
 
-A static, three-language (English, Russian, Kazakh) personal website for a KBTU Software Engineering student.
+A static, three-language (English, Russian, Kazakh) personal website for a KBTU Information Systems student.
 Built for Software Engineering TSIS #01 ("Vibe-Coded Personal Website") with a documented AI-assisted workflow.
 
 - **Vibe coding platform:** Bolt.new (free tokens only). Review and test assistance: Claude (Anthropic). See `ai/` and `docs/`.
