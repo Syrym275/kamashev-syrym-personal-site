@@ -6,8 +6,8 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 |---|---|---|---|
 | 1 | Requirements: scope, public/private content, stories, criteria, backlog | 5 Dec 2026 | Done (entry below) |
 | 2 | Design: sitemap, wireframes, UML, architecture, multilingual plan | 5 Dec 2026 | Done (entry below) |
-| 3 | Prototype: first deployed or local version, repository structure, risks | | Pending |
-| 4 | Quality: traceability, executed tests, defects, agentic review, corrections | | Pending |
+| 3 | Prototype: first deployed or local version, repository structure, risks | 5 Dec 2026 | Done (entry below) |
+| 4 | Quality: traceability, executed tests, defects, agentic review, corrections | 5 Dec 2026 | Done locally (entry below); public-site rows pending |
 | 5 | Launch: public URL, final evidence, reflection, demonstration | | Pending |
 
 ## Checkpoint 1: requirements (iteration 1)
@@ -33,3 +33,22 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 **Changes made after the checkpoint:**
 - Shortened the brand label in `desktop-home.svg` and re-exported the PNG.
 - Added the reduced-motion animation rule to the Assets section and the full `<head>` contents (CSP, title, description, `hreflang`) to the Page structure section of `docs/03-design.md`.
+
+## Changes to the requirements context after checkpoint 2
+- The author's major was corrected from "Software Engineering" to Information Systems (README, AGENTS.md, AC-02).
+- A work project covered by a non-disclosure agreement had its figures committed by mistake. The history was rewritten and the repository recreated; the content now holds only a general paragraph and omits results. Classification updated in `docs/02-content-privacy.md`.
+- The author decided on no login for this release (backlog B-11 stays "Won't this release").
+
+## Checkpoint 3: prototype (iteration 1)
+**Review method:** the first Bolt.new output was committed unmodified (e98a680), built from the current content, opened in a browser at desktop and phone width, and run through a new automated suite (`tests/e2e.mjs`) before any change.
+
+**Findings:** 11 of 24 tests passed. The pages were unstyled because CSS and JS returned 404 on all language pages; the language switcher led to non-existent URLs; the root page did not fall back to English; without JavaScript the form would send typed data in the URL. Details: `docs/04-testing.md`, defects D-01..D-04.
+
+**Changes made after the checkpoint:** the root causes were fixed (c057928, d30ab52) and the suite re-run.
+
+## Checkpoint 4: quality (iteration 2)
+**Review method:** after the fixes, a second pass: 320 px, dark mode, print and no-JS screenshots; a code review of all source files; a sentence-by-sentence check of the content against the author's facts; traceability from every acceptance criterion to a test.
+
+**Findings:** overflow of a long Russian word at 320 px, 20 px tap targets, a dead menu button without JS, invisible sections in print, a dev-server path-traversal bug, dead code, and content sentences the author had not stated (D-06..D-12). One class of problem stays unverified (D-13, mail-program URL length).
+
+**Changes made after the checkpoint:** all confirmed findings fixed, each with a test shown failing first where a test applies; final local result 25 passed, 1 skipped (TC-26 runs only against the public URL).
