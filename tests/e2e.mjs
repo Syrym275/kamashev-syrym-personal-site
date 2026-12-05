@@ -40,8 +40,9 @@ async function test(id, acs, title, fn) {
   const fail = (m) => { if (problems.length < 12) problems.push(m); else if (problems.length === 12) problems.push('… more'); };
   const t0 = Date.now();
   let note = '';
-  try { note = (await fn(fail)) || ''; } catch (e) { fail('EXCEPTION: ' + e.message.split('\n')[0]); }
-  const status = problems.length ? 'FAIL' : 'PASS';
+  let skipped = false;
+  try { const r = await fn(fail); if (r && r.skip) { skipped = true; note = r.skip; } else note = r || ''; } catch (e) { fail('EXCEPTION: ' + e.message.split('\n')[0]); }
+  const status = skipped ? 'SKIP' : problems.length ? 'FAIL' : 'PASS';
   results.push({ id, acs, title, status, detail: problems.length ? problems.join(' | ') : note, ms: Date.now() - t0 });
   console.log(`${status}  ${id}  [${acs.join(',')}]  ${title}${problems.length ? '\n        ' + problems.join('\n        ') : note ? '  (' + note + ')' : ''}`);
 }
@@ -577,10 +578,35 @@ await test('TC-25', ['NFR-10', 'US-06'], 'Printing / saving as PDF without scrol
   await done(page);
 });
 
+// ---------- TC-26 deployed site: HTTPS ----------
+await test('TC-26', ['AC-22', 'NFR-05'], 'Public URL (HTTPS): valid certificate, no mixed content, sitemap and hreflang use this host, behaviour of plain http://', async (fail) => {
+  if (!BASE.startsWith('https://')) return { skip: 'only runs against an https:// BASE_URL' };
+  const page = await newPage();
+  const resp = await page.goto(BASE + '/en/', { waitUntil: 'load' }); // default context: invalid certificates make this throw
+  const sec = await resp.securityDetails();
+  if (!sec) fail('no TLS details');
+  else if (sec.validTo * 1000 < Date.now()) fail('certificate expired');
+  if (!page.url().startsWith('https://')) fail('final URL is not https: ' + page.url());
+  const mixed = page.__requests.filter((r) => r.startsWith('http://'));
+  if (mixed.length) fail('mixed content: ' + mixed[0]);
+  const sm = await (await page.request.get(BASE + '/sitemap.xml')).text();
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locs.some((l) => !l.startsWith(BASE + '/'))) fail('sitemap URLs are not on ' + BASE + ' (update SITE_URL in src/config.mjs)');
+  const alt = await page.$$eval('link[rel=alternate][hreflang]', (l) => l.map((x) => x.href));
+  if (alt.some((h) => !h.startsWith(BASE + '/'))) fail('hreflang URLs are not on ' + BASE);
+  let httpNote = '';
+  try {
+    const r = await page.request.get(BASE.replace('https://', 'http://') + '/en/', { maxRedirects: 0, timeout: 15000 });
+    httpNote = r.status() >= 300 && r.status() < 400 ? 'http:// redirects to ' + (r.headers().location || '?') : 'http:// answers ' + r.status() + ' without redirect';
+  } catch (e) { httpNote = 'http:// not reachable (' + e.message.split('\n')[0].slice(0, 40) + ')'; }
+  await done(page);
+  return `issuer ${sec ? sec.issuer : '?'}, valid until ${sec ? new Date(sec.validTo * 1000).toISOString().slice(0, 10) : '?'}; ${httpNote}`;
+});
+
 await browser.close();
 
 mkdirSync(join(root, 'tests/results'), { recursive: true });
-const summary = { label, base: BASE, date: new Date().toISOString(), browser: 'chromium (Playwright ' + require('playwright/package.json').version + ')', total: results.length, passed: results.filter((r) => r.status === 'PASS').length, failed: results.filter((r) => r.status === 'FAIL').length, results };
+const summary = { label, base: BASE, date: new Date().toISOString(), browser: 'chromium (Playwright ' + require('playwright/package.json').version + ')', total: results.length, passed: results.filter((r) => r.status === 'PASS').length, failed: results.filter((r) => r.status === 'FAIL').length, skipped: results.filter((r) => r.status === 'SKIP').length, results };
 writeFileSync(join(root, `tests/results/${label}.json`), JSON.stringify(summary, null, 2) + '\n');
-console.log(`\n${summary.passed}/${summary.total} passed, ${summary.failed} failed -> tests/results/${label}.json`);
+console.log(`\n${summary.passed}/${summary.total} passed, ${summary.failed} failed, ${summary.skipped} skipped -> tests/results/${label}.json`);
 process.exit(summary.failed ? 1 : 0);

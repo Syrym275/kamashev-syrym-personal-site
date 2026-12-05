@@ -1,0 +1,46 @@
+## 4. Defect log
+Severity: critical = site unusable or a requirement broken on every page; major = a requirement broken; minor/low = cosmetic, dev-only or housekeeping. "Origin" says which tool produced the faulty code or text.
+
+| ID | Defect | Origin | Found by | Fixed in | Severity |
+|---|---|---|---|---|---|
+| D-01 | CSS and JS returned 404 on all 24 language pages (`assetsBase` was `..`, so pages asked for `/css/site.css`); pages were unstyled and had no script | Bolt.new | TC-04, TC-16 (baseline) | c057928 | critical |
+| D-02 | Language-switcher links were relative to the wrong folder (`/en/` → `/en/ru/`, a 404) | Bolt.new | TC-01, TC-18 | c057928 | critical |
+| D-03 | Root page did not fall back to English for an unsupported browser language (AC-04) | Bolt.new | TC-02 | c057928 | major |
+| D-04 | Without JavaScript the contact form was usable and a submit sent name, email and message to the server in the URL (breaks "nothing is sent") | Bolt.new | TC-17 | d30ab52 | major |
+| D-05 | Mail address was a literal in `site.js` instead of `src/config.mjs` (Bolt reported this itself as a deviation) | Bolt.new | code review | d30ab52 | minor |
+| D-06 | Header row wider than 320 px; the Russian h1 word «конфиденциальности» (327 px) overflowed a 288 px column | Bolt.new | TC-09 | c057928 | major |
+| D-07 | Card titles, footer links, brand and stand-alone links were about 20 px high (AC-15 asks for 44 px) | Bolt.new | TC-11 | c057928 | major |
+| D-08 | A dead "Open menu" button was shown on phones without JavaScript | Bolt.new | screenshot review, then TC-17 | c057928 | minor |
+| D-09 | Printing or saving as PDF without scrolling left 3 of 4 scroll-reveal sections invisible | Bolt.new | review, then TC-25 | 2dce51a | minor |
+| D-10 | Dev server (`scripts/serve.mjs`) served files from a sibling folder whose name starts with `site` (prefix check) and listened on all interfaces; dev-only, never deployed | Bolt.new | code review, shown with curl | e5d9101 | low |
+| D-11 | Dead code and files: unused `__this__` branch, unused mime types, empty `package-lock.json` named "project" | Bolt.new | code review | e5d9101 | trivial |
+| D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (NDA caution) | Claude (content drafting) | fact check of every sentence against the author's facts | 65d7e6e | major |
+| D-13 | **Open / unverified:** a very long message in Russian or Kazakh may exceed the URL length that some mail programs accept for a `mailto:` link (percent-encoding makes Cyrillic about 6 times longer) | design limit | review | – | low; checked by hand in M-03 |
+
+## 5. Manual tests (to be run on the public site)
+Result column is filled in after the run; see the report for screenshots and the tester's notes. The tester is a person other than the author; their name appears only in the report, with their consent.
+
+| ID | Test | Result |
+|---|---|---|
+| M-01 | On a real phone (Chrome or Safari): open the public URL, check the root redirect, switch EN/RU/KK on three different pages, open and close the menu, scroll the whole page | pending |
+| M-02 | Browser shows a valid HTTPS padlock; open the `http://` address and note whether it redirects | pending |
+| M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client); try a long message (~800 characters) in Russian and note any truncation (D-13) | pending |
+| M-04 | Click every external link (GitHub profile, wrist-sleep-staging, Smart Campus, LinkedIn) from the public site in a private window; each opens without signing in | pending |
+| M-05 | Firefox and Safari (desktop or iOS) smoke test: language switching on three pages, menu, form validation message, Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | pending |
+| M-06 | A Kazakh-speaking reader reads all Kazakh pages and lists corrections; the author applies or rejects each one | pending |
+| M-07 | User test with a second person (script below) | pending |
+| M-08 | Screenshots of the public site: desktop and phone, in all three languages | pending |
+
+### User test script (M-07), about 10 minutes, on the tester's own phone
+1. "Open this address. What is this site about?" (expect: author name and role found in under 10 s)
+2. "Switch the site to Kazakh." (expect: one tap, same page)
+3. "Find which school the author attended." (education page)
+4. "Find the link to the sleep-staging project and open it." 
+5. "Send the author a short message using the site." (expect: mail draft opens)
+6. "Find where the site says what data it collects."
+Record per task: done without help / with help / failed, time, and any comment about confusing wording. After the test: "What would you change first?"
+
+## 6. Known limitations
+- Automated tests run in Chromium only; Firefox and Safari are manual (M-05).
+- `mailto:` hands the message to the visitor's own mail program; there is no server-side form and no delivery confirmation (a deliberate privacy decision, see `docs/02-content-privacy.md`).
+- Free hosting: no control over response headers (so no HSTS or `frame-ancestors`; the Content-Security-Policy is a `<meta>` tag), the host may keep server logs, and uptime is best-effort.
