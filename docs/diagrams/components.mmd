@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph Source["Source (repository)"]
+    C["content/en.json<br/>content/ru.json<br/>content/kk.json"]
+    T["templates/*.html<br/>(page, header, footer)"]
+    B["src/build.mjs<br/>static generator"]
+    CSS["assets/css/site.css"]
+    JS["assets/js/site.js<br/>(menu, form validation, lang memory)"]
+  end
+  subgraph Checks["Quality checks"]
+    K["tests/check-i18n.mjs<br/>key parity"]
+    E["tests/e2e/*.spec.mjs<br/>Playwright + axe-core"]
+  end
+  subgraph Out["Deployable output: site/"]
+    H["/en/*.html<br/>/ru/*.html<br/>/kk/*.html"]
+    R["index.html (root)<br/>404.html"]
+    A["assets/"]
+  end
+  C --> B
+  T --> B
+  B --> H
+  B --> R
+  CSS --> A
+  JS --> A
+  C --> K
+  H --> E
+  H -->|"upload via File Manager / FTP"| HOST[("InfinityFree<br/>htdocs, HTTPS")]
+  A --> HOST
+  R --> HOST
+  HOST --> V(["Visitor browser<br/>localStorage: lang"])

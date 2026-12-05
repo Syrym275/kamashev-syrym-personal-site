@@ -1,0 +1,16 @@
+flowchart TD
+  ROOT["/ (root index.html)<br/>language chooser + auto-redirect"] --> EN["/en/"]
+  ROOT --> RU["/ru/"]
+  ROOT --> KK["/kk/"]
+  EN --> P1["index.html Home"]
+  EN --> P2["education.html"]
+  EN --> P3["subjects.html"]
+  EN --> P4["activities.html"]
+  EN --> P5["projects.html"]
+  EN --> P6["plans.html"]
+  EN --> P7["contact.html"]
+  EN --> P8["privacy.html"]
+  RU -. "same 8 pages" .-> EN
+  KK -. "same 8 pages" .-> EN
+  ROOT --> E404["/404.html<br/>trilingual error page"]
+  ROOT --> AST["/assets: css, js, images"]

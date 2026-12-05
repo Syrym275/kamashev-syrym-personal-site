@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant H as InfinityFree (static files)
+  participant J as site.js
+  V->>B: open https://site/ (root)
+  B->>H: GET /index.html
+  H-->>B: root page (language chooser + inline script)
+  B->>B: read localStorage "lang"
+  alt a language was chosen before
+    B->>H: GET /{lang}/index.html
+  else no preference
+    B->>B: pick navigator.language (kk / ru / en), default en
+    B->>H: GET /{lang}/index.html
+  end
+  H-->>B: HTML with lang attribute, title, hreflang
+  B->>J: load site.js
+  V->>B: click "Русский" on /en/education.html
+  B->>J: click handler stores lang = ru
+  J->>B: localStorage.setItem("lang", "ru")
+  B->>H: GET /ru/education.html (plain link, works without JS)
+  H-->>B: same page in Russian
+  B-->>V: Russian page, same section, lang="ru"
