@@ -17,7 +17,7 @@ function escapeHtml(s) {
 }
 
 function lookup(obj, path) {
-  if (path === 'this') return obj && obj.this !== undefined ? obj.this : obj.__this__;
+  if (path === 'this') return obj && obj.this;
   return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
 }
 

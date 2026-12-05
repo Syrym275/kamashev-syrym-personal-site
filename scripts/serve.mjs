@@ -1,7 +1,7 @@
 // Tiny static server for local preview: node scripts/serve.mjs (port 8080).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { join, extname, normalize } from 'node:path';
+import { join, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'site');
@@ -12,8 +12,6 @@ const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml; charset=utf-8',
-  '.png': 'image/png',
-  '.ico': 'image/x-icon',
 };
 
 const server = createServer(async (req, res) => {
@@ -21,7 +19,7 @@ const server = createServer(async (req, res) => {
     let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(rootDir, path));
-    if (!file.startsWith(rootDir)) {
+    if (file !== rootDir && !file.startsWith(rootDir + sep)) { // not just a prefix match: site-x must not pass
       res.writeHead(403).end('Forbidden');
       return;
     }
@@ -40,6 +38,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, () => {
+server.listen(port, '127.0.0.1', () => { // local only, never the whole network
   console.log(`Serving site/ on http://localhost:${port}`);
 });

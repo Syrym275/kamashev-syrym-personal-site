@@ -19,9 +19,14 @@ No login, no database, no server code, no third-party scripts, fonts, trackers o
 - Respect `prefers-reduced-motion`. Contrast at least 4.5:1. Visible keyboard focus.
 - Page structure is identical in all three languages. A language switcher link appears on every page and leads to the same page in the other language.
 
-## Commands (filled in once the site is generated)
-- Build: see `package.json` scripts after the first generation.
-- Tests: `npm test` runs the automated checks listed in `docs/01-requirements.md` (traceability table).
+## Commands
+Node.js 20+; the site itself has no npm dependencies.
+- Build: `npm run build` (content/*.json + templates/*.html -> `site/`). Never edit `site/` by hand.
+- Preview: `npm start` (http://localhost:8080, local only).
+- Content check: `npm run check:i18n` (identical keys in en/ru/kk, no empty or placeholder values).
+- Requirements check: `npm run check:ids` (IDs in docs/01-requirements.md are consistent).
+- End-to-end tests: with `npm start` running in another terminal, `npm run test:e2e`. They need Playwright (Chromium) and axe-core, which are test tools and deliberately not listed in package.json: `NODE_PATH=/path/to/node_modules npm run test:e2e`. Use `BASE_URL=https://... node tests/e2e.mjs --label deployed` for the public site. Results are written to `tests/results/`.
+- `npm test` runs all of the above.
 
 ## Definition of done for any change
 1. All three languages updated together and the key-parity check passes.
