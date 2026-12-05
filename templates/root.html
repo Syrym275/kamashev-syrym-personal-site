@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
+<title>Syrym Kamashev</title>
+<meta name="description" content="English, Russian or Kazakh.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/root.js" defer></script>
+</head>
+<body class="standalone">
+<main id="main" class="content chooser">
+  <h1>{{siteName}}</h1>
+  <p class="lead">{{tagline}}</p>
+  <ul class="lang-chooser">
+    {{#each langs}}
+    <li>
+      <a class="lang-choice" href="{{item.href}}" lang="{{item.lang}}" hreflang="{{item.lang}}">
+        <span class="lang-name">{{item.langName}}</span>
+        <span class="lang-tagline">{{item.tagline}}</span>
+      </a>
+    </li>
+    {{/each}}
+  </ul>
+</main>
+</body>
+</html>

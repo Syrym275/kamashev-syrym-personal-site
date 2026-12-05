@@ -22,7 +22,17 @@ Built for Software Engineering TSIS #01 ("Vibe-Coded Personal Website") with a d
 
 ## Commands
 
-Defined when the site is generated; see `AGENTS.md` for the current list.
+### Build and run
+
+Node.js 20+ is required; there are no npm dependencies.
+
+```sh
+npm run build        # generate site/ from content/ + templates/
+npm run check:i18n   # verify key parity across the three content files
+npm start            # serve site/ locally on http://localhost:8080
+```
+
+Output is written to `site/`: `index.html` (language chooser), `404.html`, `en/`, `ru/`, `kk/` (8 pages each), `sitemap.xml`, `assets/` and `.htaccess`. To publish, upload the **contents** of `site/` to InfinityFree `htdocs`.
 
 ## License
 

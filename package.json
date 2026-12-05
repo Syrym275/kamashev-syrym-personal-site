@@ -1,0 +1,10 @@
+{
+  "name": "kamashev-syrym-personal-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check:i18n": "node tests/check-i18n.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}

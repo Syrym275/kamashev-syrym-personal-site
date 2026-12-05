@@ -1,0 +1,25 @@
+<section class="hero reveal">
+  <h1>{{p.h1}}</h1>
+  <p class="lead">{{p.lead}}</p>
+  <p class="intro">{{p.intro}}</p>
+  <div class="cta-row">
+    <a class="btn" href="projects.html">{{p.ctaProjects}}</a>
+    <a class="btn btn-outline" href="contact.html">{{p.ctaContact}}</a>
+  </div>
+</section>
+<section class="reveal">
+  <h2>{{p.cardsTitle}}</h2>
+  <ul class="card-grid">
+    {{#each p.cards}}
+    <li class="card">
+      <h3><a href="{{item.page}}.html">{{item.title}}</a></h3>
+      <p>{{item.text}}</p>
+    </li>
+    {{/each}}
+  </ul>
+</section>
+<section class="plans-teaser reveal">
+  <h2>{{p.plansTitle}}</h2>
+  <p>{{p.plansText}}</p>
+  <p><a class="text-link" href="plans.html">{{p.plansLink}}</a></p>
+</section>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{{headLinks}}}
+<link rel="icon" type="image/svg+xml" href="{{assetsBase}}/img/favicon.svg">
+<link rel="stylesheet" href="{{assetsBase}}/css/site.css">
+<script src="{{assetsBase}}/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ui.skip}}</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="{{homeHref}}">{{site.name}}</a>
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="{{ui.langLabel}}">
+        {{{langSwitcher}}}
+      </nav>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-label menu-label-open">{{ui.menuOpen}}</span>
+        <span class="menu-label menu-label-close" hidden>{{ui.menuClose}}</span>
+      </button>
+    </div>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="{{ui.menuLabel}}">
+    <ul>
+      {{#each nav}}
+      <li><a href="{{item.href}}"{{#if item.current}} aria-current="page"{{/if}}>{{item.label}}</a></li>
+      {{/each}}
+    </ul>
+  </nav>
+</header>
+<main id="main" class="content">
+{{{content}}}
+</main>
+<footer class="site-footer">
+  <p>{{footer.rights}}</p>
+  <ul class="footer-links">
+    <li><a href="{{privacyHref}}">{{footer.privacy}}</a></li>
+    <li><a href="{{githubUrl}}" target="_blank" rel="noopener noreferrer">{{footer.github}}<span class="visually-hidden"> ({{ui.externalNote}})</span></a></li>
+    <li><a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer">{{footer.linkedin}}<span class="visually-hidden"> ({{ui.externalNote}})</span></a></li>
+  </ul>
+</footer>
+</body>
+</html>
