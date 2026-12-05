@@ -16,6 +16,10 @@ Severity: critical = site unusable or a requirement broken on every page; major 
 | D-11 | Dead code and files: unused `__this__` branch, unused mime types, empty `package-lock.json` named "project" | Bolt.new | code review | bfaaab0 | trivial |
 | D-12 | Claims on the site that the author had not stated: olympiad "won", "lift weights", volunteer-project details; an extra ALMA detail about simulation (removed as an NDA precaution, restored later at the author's request) | Claude (content drafting) | fact check of every sentence against the author's facts | ae2d548 | major |
 | D-13 | **Open / unverified:** a very long message in Russian or Kazakh may exceed the URL length that some mail programs accept for a `mailto:` link (percent-encoding makes Cyrillic about 6 times longer) | design limit | review | – | low; checked by hand in M-03 |
+| D-14 | At 200 % browser text size on a 640 px wide screen the two-column card grid of the Kazakh home page was wider than the screen (665 px against 640 px) and the page scrolled sideways: a pixel breakpoint and `1fr` columns that cannot shrink below their longest word | Bolt.new | TC-28 (new; motivated by review findings QA-06 and QA-08), `review-d14-before-fix.json` | 3cda4ce | minor |
+| D-15 | No `canonical` link on any of the 24 pages (sitemap and `hreflang` were present) | Bolt.new | review finding QA-26; TC-03 and the live smoke test (24 problems on the public site, `smoke-live-before-redeploy.json`) | 3cda4ce | minor |
+| D-16 | After a valid form submit nothing on the page said that only a draft had been prepared; a visitor without a mail program saw nothing happen | Bolt.new, gap in the requirements | review finding QA-02; TC-06 and TC-07 failed before the fix | 3cda4ce | minor |
+| D-17 | The author's own student ID was written as a literal into the test file (commit d3e162d of the public repository), against the rule that it appears in the report only | Claude (test code) | publication audit of the review (`docs/02-content-privacy.md` section 5) | f21dc43 (removed from the current files; the old commit still contains it) | low |
 
 ## 5. Manual tests (to be run on the public site)
 Result column is filled in after each run; the report has the screenshots and the tester's notes. A first live-site check of 25 pages, assets, the 404 page and the sitemap was run from the browser pane (`tests/results/deployed-browser-check.json`); it is not the full automated suite. The tester is a person other than the author; their name appears only in the report, with their consent.
@@ -24,15 +28,16 @@ Result column is filled in after each run; the report has the screenshots and th
 |---|---|---|
 | M-01 | On a real phone (Chrome or Safari): open the public URL, check the root redirect, switch EN/RU/KK on three different pages, open and close the menu, scroll the whole page | pending |
 | M-02 | Browser shows a valid HTTPS padlock; open the `http://` address and note whether it redirects | **Pass** (5 Dec, 21:40): padlock shown (S1); the `http://` address jumps to `https://` automatically |
-| M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client); try a long message (~800 characters) in Russian and note any truncation (D-13) | **Partly done** (5 Dec, 21:45): English contact page, valid submit opened a Microsoft Outlook draft addressed to the published address (S7a) and the message arrived in Gmail with the typed name, e-mail and text (S7b). Russian, Kazakh and the long-message case still to do |
+| M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client) and the message "nothing is sent until you send the draft" appears under the button (AC-27); try a long message (~800 characters) in Russian and note any truncation (D-13) | **Partly done** (5 Dec, 21:45): English contact page, valid submit opened a Microsoft Outlook draft addressed to the published address (S7a) and the message arrived in Gmail with the typed name, e-mail and text (S7b). Russian, Kazakh and the long-message case still to do |
 | M-04 | Click every external link (GitHub profile, wrist-sleep-staging, Smart Campus, LinkedIn) from the public site in a private window; each opens without signing in | pending |
 | M-05 | Firefox and Safari (desktop or iOS) smoke test: language switching on three pages, menu, form validation message, Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | pending |
 | M-06 | A Kazakh-speaking reader reads all Kazakh pages and lists corrections; the author applies or rejects each one | pending |
 | M-07 | User test with a second person (script below) | pending |
 | M-08 | Screenshots of the public site: desktop and phone, in all three languages | **Done** (S1–S4, S7a, S7b, S8 in `docs/screenshots/`; desktop in all three languages, one phone view; phone menu and phone form errors were not captured) |
+| M-09 | After every upload to the host: run `tests/deployed-smoke.js` from the browser pane on the public URL with the checksums of the tested build (`tests/results/site-manifest.json`); every page, asset, 404 depth, canonical link and file checksum must pass | pending (after the upload that follows the review changes) |
 
 ### User test script (M-07), about 10 minutes, on the tester's own phone
-1. "Open this address. What is this site about?" (expect: author name and role found in under 10 s)
+1. "Open this address. What is this site about?" (pass: the tester names the author, the university and the field within 10 seconds; one tester is an observation about the wording, not a measured rate)
 2. "Switch the site to Kazakh." (expect: one tap, same page)
 3. "Find which school the author attended." (education page)
 4. "Find the link to the sleep-staging project and open it." 
@@ -42,5 +47,7 @@ Record per task: done without help / with help / failed, time, and any comment a
 
 ## 6. Known limitations
 - Automated tests run in Chromium only; Firefox and Safari are manual (M-05).
+- No screen-reader test (NVDA, VoiceOver or TalkBack) was run. Accessibility is covered by axe-core in light and dark mode, keyboard and focus checks, page-structure and accessible-name checks (TC-27), text size 200 % and widths from 320 to 1920 px; a screen-reader pass is recommended further work.
+- One tester only: the user test is a usability observation, not a statistic.
 - `mailto:` hands the message to the visitor's own mail program; there is no server-side form and no delivery confirmation (a deliberate privacy decision, see `docs/02-content-privacy.md`).
 - Free hosting: no control over response headers (so no HSTS or `frame-ancestors`; the Content-Security-Policy is a `<meta>` tag), the host may keep server logs, and uptime is best-effort.

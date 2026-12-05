@@ -7,6 +7,7 @@ Author: Syrym Kamashev. All commits are authored by the author's GitHub account;
 |---|---|---|
 | Claude (claude.ai, agent session with file, shell and browser-test tools) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | planning, requirements, design, content and translation drafts, tests, debugging, review, documents |
 | Bolt.new (Free plan, free tokens only) | model not shown by the Bolt interface | first generated version of the site (one prompt, `ai/prompt-01-initial.md`) |
+| Cross-check tool: an AI chat tool other than Claude (ChatGPT or Gemini; the author states which one and the model name shown in the tool) | to be stated by the author | independent review of `docs/01-requirements.md` (E10); it did not write any file of the project |
 
 ## 2. Context engineering
 - **One source of truth for the agent.** `AGENTS.md` states scope (static, three languages, no login, no third parties), conventions, commands and a definition of done; `docs/01-requirements.md` gives stable IDs (FR/NFR/US/AC) that prompts and tests refer to; visible text lives only in `content/{en,ru,kk}.json`, so an AI can change layout without touching facts.
@@ -27,24 +28,35 @@ Author: Syrym Kamashev. All commits are authored by the author's GitHub account;
 | E7 | Debugging | Claude Sonnet 5.5 | 5 Dec | Find root causes of the failures and fix them minimally | fixes for D-01..D-09 | one initial hypothesis was wrong (the axe contrast failures were a timing artefact, not a colour problem) | each fix re-tested; failing-first proofs for TC-17 and TC-25 | `tests/results/run3-after-all-fixes.json` |
 | E8 | Review | Claude Sonnet 5.5 reviewing Bolt's code | 5 Dec | Review all source for security, privacy, accessibility, dead code, claims | findings F-1..F-12 below | one finding class unverifiable here (mail clients) | D-10, D-11, D-12 fixed; D-13 recorded | each finding reproduced or checked, section 5 |
 | E9 | Refactoring | Claude Sonnet 5.5 | 5 Dec | Remove dead code, add npm scripts, document commands | `package.json`, `AGENTS.md`, `scripts/serve.mjs` | none | – | `npm test`, TC-24 |
+| E10 | Review (requirements) | Cross-check tool (section 1) | 5 Dec | Act as a senior QA engineer and review `docs/01-requirements.md`: ambiguous or untestable requirements, missing requirements, uncovered risks (exact prompt: `ai/prompt-02-requirements-review.md`) | 32 findings QA-01..QA-32; complete answer in `ai/response-02-requirements-review.md` | partly wrong: it cited the wrong risk for two findings (R-04, R-03), implied that the responsive checks covered only 320 to 414 px (the wording of AC-14 says that; the test TC-09 already covered 8 widths), saw a conflict between local storage and "no cookies" that does not exist, and 16 of its 32 priority labels in the text differ from its own summary table | every finding checked, section 6 | section 6 (finding by finding) |
+| E11 | Verification and implementation | Claude Sonnet 5.5 | 5 Dec | Check each of the 32 findings against the repository, the tests and the public site; implement the real ones test-first | AC-27..AC-30, TC-27, TC-28, `tests/deployed-smoke.js`, fixes D-14..D-17 | my first TC-27 expected a current-page mark on the privacy page (it is a footer page) and my first TC-28 injected a `<style>` that the CSP blocks | both tests corrected and re-run | failing-first runs, injected-defect runs, live smoke runs before and after the upload |
 
 The full prompts and complete responses of these exchanges are in `03_AI_Evidence.pdf`.
 
 ## 4. Accepted, corrected and rejected AI suggestions
-**Accepted as generated (with evidence)**
+**Accepted (with evidence)**
 1. *Bolt: progressive enhancement through a `js` class on `<html>`.* Content, navigation and links stay readable without JavaScript. Evidence: TC-17 passes on all 24 pages at 390 px.
 2. *Bolt: build-time escaping, per-page `hreflang` alternates and `sitemap.xml`.* Evidence: code review of `src/build.mjs`; TC-03 and TC-23 pass on all pages.
 3. *Bolt: language preference in `localStorage` wrapped in try/catch.* Evidence: TC-18 passes with a throwing `localStorage`; TC-02 covers the stored-versus-browser-language order.
 4. *Bolt: light/dark theme and reduced-motion handling in CSS.* Evidence: TC-13 (axe, both schemes) 0 serious or critical violations, TC-14.
+5. *Cross-check tool, QA-26: add a self-referencing `canonical` link.* The gap was real: no page had one, locally and on the public site (24 problems in `tests/results/smoke-live-before-redeploy.json`). Added (AC-28); TC-03 and the live smoke test check it.
+6. *Cross-check tool, QA-02 and QA-23: say after the click that only a draft was prepared.* TC-06 and TC-07 failed on the old site (no such message, `review-before-fixes.json`) and pass now (AC-27, message in EN, RU and KK).
+7. *Cross-check tool, QA-21 and QA-29: check navigation, footer and page structure on every page.* TC-27 passed at once, so it was shown able to fail by injecting three defects (`review-mutations.json`); kept as regression protection (AC-29).
 
 **Corrected before use**
 1. *Bolt: relative asset and switcher links* (right idea for static hosting, wrong depth). One-token fixes in `src/build.mjs`; TC-01, TC-04, TC-16 changed from FAIL to PASS (`run1` versus `run3`).
 2. *Claude: the first test suite.* Three false positives, an axe reading taken mid-animation and a test that could not fail were corrected; each correction was re-run.
 3. *Claude: site content.* Sentences that went beyond the author's facts were reduced to what the author stated (D-12).
+4. *Cross-check tool, QA-01: "remembered on the device" is too vague and may conflict with "no cookies".* The vagueness was right: FR-09 and AC-04 now name the storage, key, allowed values and what happens with an invalid value, and TC-02 has three more cases (it passed at once and fails when the validation is removed from `root.js`). The conflict was not: local storage is not a cookie and the privacy page already says what is stored.
+5. *Cross-check tool, QA-08: "AC-14 tests only 320 to 414 px".* The wording of AC-14 is narrow, but TC-09 already ran 8 widths including 768 and 1024. I added 568, 640 and 844 (landscape phones; 200 % and 400 % zoom of a 1280 px screen) and AC-30. The new text-size test (TC-28) then found a real defect that the old tests had not (D-14).
+6. *Cross-check tool, QA-05: measure with Lighthouse or PageSpeed Insights.* Not used (an online service means an outside request); the same metric (largest contentful paint) is read from the browser itself under a named throttling profile, now on all 24 pages instead of 4, and the method is written down (TC-21).
 
 **Rejected**
 1. *Bolt: `package-lock.json`.* Not used: it listed no packages (`"packages": {}`), carried the generic name "project", and the site has no dependencies. Removed in bfaaab0.
 2. *Bolt: `.bolt/memory.md` project memory file.* Not committed: it is the tool's internal state and duplicates AGENTS.md; excluded with `.gitignore`.
+3. *Cross-check tool, QA-16: requirement FR-15 "empty-state handling".* The text is a fixed file written once by the author, every section is checked as present (TC-19) and free of placeholders (TC-24); code for empty sections would never run. The one optional item, a project without a link, is already handled (`noLink` in `src/build.mjs`).
+4. *Cross-check tool, QA-17: requirement NFR-14 "image optimisation".* No raster image is published (the only image file is an SVG favicon; the build has 26 HTML files, 1 CSS, 2 JS, 1 SVG, 1 XML and `.htaccess`), so a rule for images would have nothing to test. To be revisited if a photo is ever added.
+5. *Cross-check tool, QA-32: "deadline leaves too little time" as a product risk.* It is a project risk, managed with the schedule and the five checkpoints; it is not a property of the website.
 
 ## 5. Review findings and how each was verified
 Classification: **confirmed** = reproduced by a failing test or a command; **checked, unsupported** = suspected, investigated, found not to be a problem; **unverified** = could not be tested here.
@@ -68,3 +80,43 @@ Classification: **confirmed** = reproduced by a failing test or a command; **che
 | mailto body loses line breaks or Cyrillic | checked, unsupported | TC-06 decodes the body for en, ru, kk and compares |
 | Axe contrast failures are real colour problems | checked, unsupported | colours measured at 1.57 only mid-fade; 0 violations when animations finished |
 | Long Cyrillic messages exceed mail-program URL limits (D-13) | unverified | needs real mail clients (M-03) |
+
+## 6. The cross-check review, finding by finding (E10)
+Prompt: `ai/prompt-02-requirements-review.md`. Complete answer, unchanged: `ai/response-02-requirements-review.md`. Verdicts: **accepted** = a change was made (evidence given); **already covered** = the project already did this, evidence given; **corrected** = right problem, wrong detail or wrong fix; **rejected** = not done, reason given. Every finding was checked against the requirements file, the source, the tests and, where it concerns hosting, the public site. The reviewer's own priority labels were not used: 16 of its 32 labels in the text (QA-13 to QA-26, QA-29, QA-31) differ from its summary table, so the order below is the finding number.
+
+| Finding | Claim (short) | Verdict | Check and result |
+|---|---|---|---|
+| QA-01 | Language memory not specified; may clash with "no cookies" | corrected | FR-09 had only "remembered on the device"; reworded (local storage, key `lang`, values `en`/`ru`/`kk`, invalid ignored). No clash: local storage is not a cookie and the privacy page already lists it. TC-02 +3 cases |
+| QA-02 | Form may make visitors think the message was sent | accepted | before the click the hint already said "nothing is sent"; after the click nothing was shown. TC-06/TC-07 failed, message added (AC-27). Long Cyrillic mail links stay D-13 (manual M-03) |
+| QA-03 | URL structure and HTTP 404 on the host not defined | already covered, with additions | pages are files (`/en/projects.html`), not folders, so the reviewer's `/en/projects/` case does not exist. TC-15 checks the 404 status; public site: 25 URLs requested directly, 404 at four depths, `/en` redirects to `/en/` (`smoke-live-before-redeploy.json`). TC-15 widened to nested paths |
+| QA-04 | "Understand in 10 seconds" is not measurable | accepted | user-test step 1 now has a pass rule (name, university and subject named within 10 s). One tester gives an observation, not a rate; the 4-of-5 rule it suggests cannot be met with one tester and is not claimed |
+| QA-05 | Performance test environment undefined | accepted (Lighthouse not used) | method written into the test plan; TC-21 widened from 4 to 24 pages; worst page 21 KB, worst LCP 456 ms (lab figure) |
+| QA-06 | Accessibility beyond axe not defined | accepted in part | TC-27 (headings, names, landmarks) passed; TC-28 (text size 200 %) found D-14. Keyboard use of the menu, form errors, focus: TC-10, TC-07, TC-12 already existed. A screen-reader test was not possible here and is a stated limitation |
+| QA-07 | Identical keys do not prove good translations | already covered | TC-22 also rejects text identical to English; the author reads EN and RU; the Kazakh text goes to a Kazakh reader (M-06, review sheet) |
+| QA-08 | Responsive coverage too narrow | corrected | TC-09 already had 8 widths including 768 and 1024; added 568, 640, 844; AC-30 |
+| QA-09 | "Current" browsers, WebKit is an engine | accepted | the browser name and version are now saved with every result file; Firefox and Safari stay manual (M-05) and will be reported with their versions; the AC-25 smoke scope (navigation and language) is unchanged and stated |
+| QA-10 | "Safe project link" undefined | accepted | publication checklist, `docs/02-content-privacy.md` section 5 |
+| QA-11 | Privacy claims have no verification method | already covered | TC-16 (all requests same-origin, no cookies, CSP), TC-08, and the live smoke test found no third-party reference on the public pages |
+| QA-12 | Meaning of "fails gracefully" for 404 | already covered, one part rejected | status, trilingual text, links home: TC-15, public site. Keeping the visitor's language is not possible: the host cannot know it (design decision in `docs/03-design.md`) |
+| QA-13 | No deployment acceptance criteria (NFR-11) | accepted without a new ID | AC-22, B-10 and `tests/deployed-smoke.js`: every sitemap URL, asset and link requested directly, plus a checksum comparison of every file with the tested build |
+| QA-14 | No audit against accidental publication (NFR-12) | accepted | checklist in `docs/02-content-privacy.md` section 5 (text, images, files, links, repository, history). It found the author's student ID inside a test file, now removed (D-17) |
+| QA-15 | Behaviour without JavaScript not defined (NFR-13) | already covered | TC-17 at 390 px: content and links readable, form hidden with an explanation, menu button hidden; the root page has three plain links |
+| QA-16 | Empty-state handling (FR-15) | rejected | see section 4 |
+| QA-17 | Image rules (NFR-14) | rejected | see section 4 |
+| QA-18 | External link integrity (FR-16) | already covered | TC-05 (rel, allow-list of four URLs); links open with a hidden "external" note for screen readers; the click-through in a private window is M-04 |
+| QA-19 | Content accuracy process (NFR-15) | already covered | sentence-by-sentence fact check against the author's own statements (D-12); the author approves the text |
+| QA-20 | Storage unavailable (FR-17) | already covered | TC-18 (throwing storage); TC-02 now also covers invalid stored values |
+| QA-21 | Navigation consistency (FR-18) | accepted | TC-27, AC-29; passed at once and was shown able to fail |
+| QA-22 | Release and rollback (NFR-16) | accepted | procedure in `docs/05-security-dependability.md`; the tagged release is the known-good version |
+| QA-23 | Mail program incompatibility | accepted | risk R-07 added; AC-27; M-03 on a phone. The reviewer cites R-04 for this, but R-04 is the generated-code risk |
+| QA-24 | Hosting limitations | already covered | R-02, R-06, `docs/05-security-dependability.md`; the public site was checked from the browser pane (`deployed-browser-check.json`, `smoke-live-before-redeploy.json`) |
+| QA-25 | Wrong language routing | already covered | TC-01 (24 pages x 2 switches), TC-02, TC-18. The reviewer cites R-03 (translation quality) for this |
+| QA-26 | Missing canonical link | accepted | confirmed missing on all 24 pages, locally and on the public site; fixed (AC-28, D-15) |
+| QA-27 | Third-party dependencies | already covered | TC-16; live smoke test: zero third-party references on 25 public pages (a host that injected a script would show up) |
+| QA-28 | AI translation and content errors | already covered | D-12, TC-22, M-06 |
+| QA-29 | Mobile menu not accessible | already covered | TC-10 (tap, Escape, aria-expanded), TC-11 (44 px), TC-12, and now TC-27 (names). No screen-reader test (limitation) |
+| QA-30 | Late changes cause regressions | accepted | risk R-08 added; `npm test` runs everything before each upload (this review's changes were run that way) |
+| QA-31 | Repository exposes private data | already covered, and it happened once | the NDA incident before first publication (history rewritten); TC-24; scans of all files and history are clean except the old student-ID line, see D-17 |
+| QA-32 | Deadline risk | rejected | see section 4 |
+
+Totals for this exchange: 13 accepted (QA-05, QA-06 and QA-13 each with a qualification), 2 corrected, 14 already covered (QA-03 with additions, QA-12 with one part rejected, QA-31 with an older finding) and 3 rejected. Defects that came out of it: D-14 (found by a test that the review motivated), D-15, D-16 and D-17.

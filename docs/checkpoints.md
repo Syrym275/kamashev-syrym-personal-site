@@ -52,3 +52,11 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 **Findings:** overflow of a long Russian word at 320 px, 20 px tap targets, a dead menu button without JS, invisible sections in print, a dev-server path-traversal bug, dead code, and content sentences the author had not stated (D-06..D-12). One class of problem stays unverified (D-13, mail-program URL length).
 
 **Changes made after the checkpoint:** all confirmed findings fixed, each with a test shown failing first where a test applies; final local result 25 passed, 1 skipped (TC-26 runs only against the public URL).
+
+## Checkpoint 4 (continued): cross-check of the requirements by a second AI tool (iteration 2)
+**Review method:** the requirements file was given to an AI chat tool other than Claude with a request for a senior QA review. Each of its 32 findings was checked against the requirements, the code, the tests and the public site (`docs/06-ai-use-and-review.md`, section 6).
+
+**Findings that held up:** no canonical link, no message after the form click, a page that scrolled sideways at 200 % text size in Kazakh, and the author's student ID inside a test file (D-14..D-17). Most other findings were already covered by existing tests; three were rejected with reasons.
+
+**Changes made after the checkpoint:** acceptance criteria AC-27..AC-30 (30 in total), risks R-07 and R-08, backlog item B-12, FR-09 and AC-04 made precise; tests TC-27 and TC-28 added and seven tests made stricter (28 in total); fixes in 3cda4ce and f21dc43; the changes still have to be uploaded and re-checked on the public site (M-09).
+

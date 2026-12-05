@@ -65,3 +65,15 @@ Every visible text lives in `content/en.json`, `content/ru.json` and `content/kk
 
 ## 4. Contact method
 Visitors can use (a) the form on the contact page, which validates input and opens a ready-to-send draft in their own mail program, or (b) the GitHub and LinkedIn links, or (c) the email text. No phone number, address or student ID is shown. Nothing typed into the form is sent to or stored by the website.
+
+## 5. Publication audit before release (checklist and results)
+Added after the cross-check review (`docs/06-ai-use-and-review.md`, findings QA-10 and QA-14). Run on the repository at commit f21dc43; the last row is repeated for the final release.
+
+| # | Check | Method | Result |
+|---|---|---|---|
+| 1 | Published text in EN, RU and KK matches the classification above | TC-08 scans every published page (phone, student-ID format, grades, home address, confidential terms from an outside deny-list); sentence-by-sentence fact check against the author's statements (D-12); the author reads EN and RU; Kazakh goes to a Kazakh reader (M-06) | automated part passes; fact check done; Kazakh review pending |
+| 2 | Images and their metadata | the only image file in the build is `favicon.svg`: drawn shapes, no text, no `<metadata>`, no title; no photographs by decision | pass |
+| 3 | Downloadable files | none: the build has 26 HTML files, 1 CSS, 2 JS, 1 SVG, 1 XML and `.htaccess` (32 files, listed with checksums in `tests/results/site-manifest.json`) | pass |
+| 4 | External links: public, owned by the author, nothing secret behind them | four links only: the author's GitHub and LinkedIn profiles and two public repositories (wrist-sleep-staging, Smart Campus); the private project and the work project have no link | checked when written; click-through in a private window is M-04 |
+| 5 | Repository files and complete history: secrets, personal data, confidential terms | TC-24 (token patterns, placeholders, dependencies); search of all files and all 27 commits up to f21dc43 for the outside deny-list terms and for the student-ID format | files and history clean of confidential terms and tokens. **One finding:** the author's student ID was written into the test file and is in commit d3e162d; removed from the current files in f21dc43 (D-17); the old commit remains in the history |
+| 6 | Public site equals the tested build | `tests/deployed-smoke.js` compares the checksum of every file served with the tested build | run after each upload (M-09) |

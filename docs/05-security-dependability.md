@@ -14,6 +14,14 @@ Scope: the static site in `site/`, its build, the repository and the free host. 
 | Graceful failure | Missing page, blocked storage, no JS | Trilingual 404 page with a real 404 status; language switching works when `localStorage` throws; content and links readable without JS; form hidden without JS | TC-15, TC-18, TC-17 | verified locally |
 | Hosting limits | Cannot set response headers | CSP delivered by `<meta>`; no HSTS, no `frame-ancestors` (clickjacking cannot be blocked by headers); an HTTPS redirect in `.htaccess` is added only after the public site is shown to work over HTTPS, because a wrong rule would loop and take the site down | `.htaccess` review, TC-26 notes the http:// behaviour | accepted limitation |
 | Dev tooling | Local server exposing files | Fixed: path check compares with a trailing separator; server listens on 127.0.0.1 only; never deployed | defect D-10 (curl before/after) | fixed |
-| Backup and recovery | Loss of the site or the source | Full source in Git (GitHub) with tagged release; the site is rebuilt with one command; the deployed files are exactly `site/` and can be re-uploaded; a copy of the release is downloadable from GitHub | repository, release tag | pending release |
+| Backup and recovery | Loss of the site or the source | Full source in Git (GitHub) with tagged release; the site is rebuilt with one command; the deployed files are exactly `site/` and can be re-uploaded; a copy of the release is downloadable from GitHub | repository, release tag, release procedure below | pending release |
+| Release integrity | The host serves something other than the tested build (failed or partial upload, a file changed by the host) | after every upload `tests/deployed-smoke.js` requests all 25 sitemap URLs and every asset on the public URL and compares the checksum of each file with the tested build | M-09; `smoke-local.json` (local), tamper run shown to fail | pending the upload after the review changes |
 | Availability | Free host outage | Best-effort uptime; static files only; a failure shows the host's own error page | hosting limitations in the report | accepted limitation |
 | Accounts | Takeover of host or GitHub account | Unique password and 2-factor authentication on GitHub and on the hosting account (author's action; no credentials appear in any file or in the submission) | author confirmation in the report | pending |
+
+## Release and recovery procedure
+1. `npm test` passes locally (28 tests, 1 skipped because it needs the public URL) and `tests/smoke-local.mjs` passes.
+2. `node src/build.mjs`, then upload the contents of `site/` to `htdocs` (overwrite).
+3. Run `tests/deployed-smoke.js` on the public URL with the checksums of that build (M-09). The release counts as successful only when it reports no problems.
+4. Tag the commit that produced the uploaded files (the tag is the known-good version) and note the commit ID.
+5. Recovery: check out the previous tag, run step 2 and step 3 with that tag's build. Nothing on the host is needed to restore the site.
