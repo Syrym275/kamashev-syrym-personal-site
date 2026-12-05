@@ -1,0 +1,36 @@
+{
+  "label": "review-mutations",
+  "base": "http://localhost:8080",
+  "date": "2026-12-05T17:01:55.000Z",
+  "browser": "chromium 157.0.8103.78 (Playwright 1.63.0)",
+  "total": 2,
+  "passed": 0,
+  "failed": 2,
+  "skipped": 0,
+  "results": [
+    {
+      "id": "TC-02",
+      "acs": [
+        "AC-04"
+      ],
+      "title": "Root: remembered language wins, then browser language, otherwise English",
+      "status": "FAIL",
+      "detail": "invalid stored value xx, browser ru: got /xx/, want /ru/ | invalid stored value EN (upper case), browser kk: got /EN/, want /kk/ | invalid stored value toString, browser fr: got /toString/, want /en/",
+      "ms": 13080
+    },
+    {
+      "id": "TC-27",
+      "acs": [
+        "AC-16",
+        "AC-29",
+        "FR-11",
+        "NFR-03",
+        "US-07"
+      ],
+      "title": "Every language page: one h1 and one main, no skipped heading levels, every link/button/field has an accessible name, same navigation and footer on all pages of a language, current page marked once",
+      "status": "FAIL",
+      "detail": "/en/projects.html: heading levels 1,4,2,2,2 skip a level | /ru/plans.html: 1 nav landmark(s) without aria-label | /kk/contact.html: primary navigation differs from the other kk pages",
+      "ms": 942
+    }
+  ]
+}

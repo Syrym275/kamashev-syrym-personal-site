@@ -84,6 +84,7 @@ function withNoLink(p) {
 function headLinks(lang, file) {
   const links = langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}/${pageHref(l, file)}">`);
   links.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}/${pageHref('en', file)}">`);
+  links.push(`<link rel="canonical" href="${SITE_URL}/${pageHref(lang, file)}">`);
   return links.join('\n');
 }
 

@@ -196,7 +196,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .card-grid, .lang-chooser, .footer-links { list-style: none; margin: 0; padding: 0; }
 .card-grid { display: grid; gap: var(--space-2); }
-@media (min-width: 560px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+/* em, not px, so that a larger browser text size keeps one column; minmax(0,1fr) lets long words wrap instead of widening the page */
+@media (min-width: 35em) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { overflow-wrap: break-word; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -274,6 +276,14 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: var(--space-2);
+  color: var(--text);
+}
+.form-sent {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: var(--space-2) 0 0;
   color: var(--text);
 }
 .hint { color: var(--muted); font-size: 0.95rem; }

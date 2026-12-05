@@ -64,6 +64,7 @@
   var requiredMsg = form.dataset.required || '';
   var emailMsg = form.dataset.emailInvalid || '';
   var summaryMsg = form.dataset.summary || '';
+  var afterSubmitMsg = form.dataset.afterSubmit || '';
   var subjectPrefix = form.dataset.subject || '';
   var bodyName = form.dataset.bodyName || '';
   var bodyEmail = form.dataset.bodyEmail || '';
@@ -75,6 +76,7 @@
     message: doc.getElementById('cf-message'),
   };
   var status = form.querySelector('.form-status');
+  var sent = form.querySelector('.form-sent');
 
   function emailValid(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -111,6 +113,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sent) { sent.hidden = true; sent.textContent = ''; }
     var firstBad = validate();
     if (firstBad) {
       if (status) {
@@ -129,5 +132,7 @@
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
     window.location.href = href;
+    // A mail draft is only prepared; say so, and say what to do if no mail program opened.
+    if (sent) { sent.textContent = afterSubmitMsg; sent.hidden = false; }
   });
 })();

@@ -9,6 +9,7 @@
     data-required="{{p.form.required}}"
     data-email-invalid="{{p.form.emailInvalid}}"
     data-summary="{{p.form.summary}}"
+    data-after-submit="{{p.form.afterSubmit}}"
     data-subject="{{p.form.subjectPrefix}}"
     data-body-name="{{p.form.bodyName}}"
     data-body-email="{{p.form.bodyEmail}}">
@@ -29,6 +30,7 @@
       <p class="field-error" id="cf-message-error" hidden></p>
     </div>
     <button type="submit" class="btn">{{p.form.submit}}</button>
+    <p class="form-sent" role="status" hidden></p>
     <p class="hint">{{p.form.hint}}</p>
   </form>
 </section>

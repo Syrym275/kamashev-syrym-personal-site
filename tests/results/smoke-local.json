@@ -1,0 +1,19 @@
+{
+  "origin": "http://localhost:8080",
+  "protocol": "http:",
+  "date": "2026-12-05T17:09:54.948Z",
+  "pages": 25,
+  "links": 31,
+  "problems": [],
+  "info": {
+    "sitemapUrls": 25,
+    "pagesWithUtf8InHeader": 25,
+    "noTrailingSlash": {
+      "status": 404,
+      "finalUrl": "http://localhost:8080/en",
+      "redirected": false
+    },
+    "htaccess": 200
+  },
+  "ok": true
+}

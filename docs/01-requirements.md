@@ -25,6 +25,8 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | R-04 | Generated code contains placeholders, fake claims or unneeded packages | High | Medium | Inspect every file; test for placeholder strings; dependency review |
 | R-05 | Oversharing personal data | Low | High | Public/private/omitted table in `02-content-privacy.md`; review before publishing |
 | R-06 | Free host differs from local behaviour (paths, redirects, caching) | Medium | Medium | Use relative links; run the whole test set again on the deployed URL |
+| R-07 | The visitor has no mail program set up, so the contact form seems to do nothing | Medium | High | Say before and after the click that only a draft is prepared; show the other contact links beside the form; test on a phone (M-03) |
+| R-08 | A late change breaks something that worked | High | High | Run the whole automated suite after every change and before every upload; keep tagged releases; re-check the public site after each upload |
 
 **Exclusions:** login or any authentication (optional in the brief, and a cosmetic login earns no credit; decision D-04); a server-side contact script; private photos or restricted content (none are published); analytics and cookies; a custom purchased domain.
 
@@ -40,7 +42,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | FR-06 | A plans page presents future study and career plans. | Should |
 | FR-07 | A contact page offers a contact method that does not expose unnecessary personal data (profile link and a mail-draft form). | Must |
 | FR-08 | A privacy page states what is published, that there are no cookies or trackers, and how contact data is handled. | Must |
-| FR-09 | Every page offers EN, RU and KK links that lead to the same page in the chosen language; the choice is remembered on the device. | Must |
+| FR-09 | Every page offers EN, RU and KK links that lead to the same page in the chosen language; the choice is remembered on the device in the browser's local storage (key `lang`, value `en`, `ru` or `kk` only, no expiry); a missing, unreadable or invalid stored value is ignored. | Must |
 | FR-10 | The contact form validates required fields and the email format on the client and shows messages in the page language; nothing is sent to or stored on a server. | Must |
 | FR-11 | All pages share one navigation and footer, mark the current page and provide a skip link. | Must |
 | FR-12 | Every page has a language-specific title, description, `lang` attribute and `hreflang` alternates. | Must |
@@ -82,7 +84,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | AC-01 | US-01 | **Given** I open `/en/` on a 1280×720 or 390×844 screen **When** the page loads **Then** the author's name, a one-sentence introduction, the main navigation and the language selector are visible without scrolling. |
 | AC-02 | US-01 | **Given** the home page **When** I read the introduction **Then** it states that the author studies Information Systems at KBTU and contains no unverifiable claims. |
 | AC-03 | US-02 | **Given** I am on any page in language X **When** I choose language Y **Then** I arrive at the same page in Y and the `<html lang>` attribute equals Y. |
-| AC-04 | US-02 | **Given** I previously chose a language **When** I open the site root **Then** I am taken to that language; if none was chosen, to the browser language when supported, otherwise to English. |
+| AC-04 | US-02 | **Given** I previously chose a language **When** I open the site root **Then** I am taken to that language; if none was chosen, or the stored value is invalid or cannot be read, to the browser language when supported, otherwise to English. |
 | AC-05 | US-02 | **Given** any page **When** I inspect its head **Then** it has a title and description in its language, `hreflang` links to the other two languages and UTF-8 declared. |
 | AC-06 | US-03 | **Given** the education page **When** I read it **Then** it names KBTU, the major and the previous high school. |
 | AC-07 | US-03 | **Given** the subjects page **When** I read it **Then** every subject has a description and no grades are shown. |
@@ -105,6 +107,10 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | AC-24 | US-10 | **Given** JavaScript is disabled **When** I open any page **Then** all text content and the navigation links are present and readable. |
 | AC-25 | US-10 | **Given** Chromium, Firefox and WebKit **When** I run the navigation and language-switching smoke test **Then** it passes in all three. |
 | AC-26 | US-06 | **Given** a page load on an emulated mid-range mobile connection **When** I measure it **Then** the page transfers at most 500 KB and the largest content appears within 2.5 s. |
+| AC-27 | US-05 | **Given** I submit the form with valid values **When** the mail-draft link is opened **Then** a visible message in the page language, announced to screen readers, says that nothing is sent until I send the draft myself and that the other contact links can be used if no draft opened. |
+| AC-28 | US-02 | **Given** any language page **When** I inspect its head **Then** it has exactly one `canonical` link that points to its own public URL. |
+| AC-29 | US-07 | **Given** any language page **When** I check its structure **Then** it has one `h1` and one `main`, no skipped heading level, an accessible name on every link, button and field, the same seven main-navigation items and the same footer links as every other page of that language, and exactly one main-navigation item marked as the current page (none on the privacy page, which is linked from the footer). |
+| AC-30 | US-06 | **Given** the browser text size is set to 200 % (or a 1280 px screen is zoomed to 200 % or 400 %, which is 640 or 320 px) **When** I open any page **Then** the text is larger and nothing scrolls sideways or is cut off. |
 
 ## 5. Prioritized backlog and iterations
 
@@ -117,10 +123,11 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | B-05 Privacy page, responsive layout | FR-08, NFR-01, NFR-06 | Must | 1 |
 | B-06 Plans page, 404 page | FR-06, FR-13, NFR-10 | Should | 2 |
 | B-07 Accessibility fixes from axe and manual review | NFR-03 | Must | 2 |
-| B-08 Tests, traceability, user test, security review, cross-browser run | AC-01 to AC-26; NFR-08, NFR-10 | Must | 2 |
+| B-08 Tests, traceability, user test, security review, cross-browser run | AC-01 to AC-30; NFR-08, NFR-10 | Must | 2 |
 | B-09 Reveal animations with reduced-motion support | FR-14 | Could | 2 |
 | B-10 Deployment to InfinityFree, deployed-site checks, release tag | NFR-05, NFR-06, AC-21, AC-22 | Must | 2 |
 | B-11 Authentication (optional) | none | Won't (this release) | none |
+| B-12 Refinements from the second-tool review (post-submit message, canonical link, structure and zoom checks, invalid stored language) | FR-09, FR-10, FR-11, FR-12, NFR-01, NFR-03; AC-04, AC-27 to AC-30 | Must | 2 |
 
 **Iteration 1 (Saturday 5 December):** requirements, content, design, first generated site, first tests. **Iteration 2 (Sunday 6 December):** quality fixes, agentic review, user test, deployment, evidence and reflection. What changed after each checkpoint is recorded in `docs/checkpoints.md`.
 

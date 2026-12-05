@@ -1,0 +1,97 @@
+{
+  "label": "review-before-fixes",
+  "base": "http://localhost:8080",
+  "date": "2026-12-05T17:00:45.677Z",
+  "browser": "chromium 157.0.8103.78 (Playwright 1.63.0)",
+  "total": 7,
+  "passed": 2,
+  "failed": 5,
+  "skipped": 0,
+  "results": [
+    {
+      "id": "TC-02",
+      "acs": [
+        "AC-04"
+      ],
+      "title": "Root: remembered language wins, then browser language, otherwise English",
+      "status": "PASS",
+      "detail": "8 cases",
+      "ms": 1298
+    },
+    {
+      "id": "TC-03",
+      "acs": [
+        "AC-05",
+        "AC-28",
+        "FR-12",
+        "NFR-09"
+      ],
+      "title": "Every page: UTF-8, language-specific title and description, lang attribute, hreflang alternates, one self-referencing canonical link",
+      "status": "FAIL",
+      "detail": "/en/: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/] | /en/education.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/education.html] | /en/subjects.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/subjects.html] | /en/activities.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/activities.html] | /en/projects.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/projects.html] | /en/plans.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/plans.html] | /en/contact.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/contact.html] | /en/privacy.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/en/privacy.html] | /ru/: canonical link [], want exactly [https://kamashev-syrym.freedev.app/ru/] | /ru/education.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/ru/education.html] | /ru/subjects.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/ru/subjects.html] | /ru/activities.html: canonical link [], want exactly [https://kamashev-syrym.freedev.app/ru/activities.html] | … more",
+      "ms": 1073
+    },
+    {
+      "id": "TC-06",
+      "acs": [
+        "AC-11",
+        "AC-27",
+        "FR-10"
+      ],
+      "title": "Contact form, valid input: builds a prefilled mailto draft in each language, sends no request, and tells the visitor that nothing is sent until they send the draft",
+      "status": "FAIL",
+      "detail": "en: the \"draft opened\" message must exist and be hidden before submit (got null) | en: no visible \"draft opened, nothing sent yet\" message after a valid submit | ru: the \"draft opened\" message must exist and be hidden before submit (got null) | ru: no visible \"draft opened, nothing sent yet\" message after a valid submit | kk: the \"draft opened\" message must exist and be hidden before submit (got null) | kk: no visible \"draft opened, nothing sent yet\" message after a valid submit",
+      "ms": 1467
+    },
+    {
+      "id": "TC-07",
+      "acs": [
+        "AC-12",
+        "FR-10",
+        "NFR-09"
+      ],
+      "title": "Contact form, invalid input: field errors and summary in the page language, focus on first invalid field, ARIA state",
+      "status": "FAIL",
+      "detail": "en: \"draft opened\" message is visible after an invalid submit | ru: \"draft opened\" message is visible after an invalid submit | kk: \"draft opened\" message is visible after an invalid submit",
+      "ms": 699
+    },
+    {
+      "id": "TC-15",
+      "acs": [
+        "AC-19",
+        "FR-13",
+        "NFR-10"
+      ],
+      "title": "Unknown URLs (top level, inside a language folder, nested) return HTTP 404 with a styled page in all three languages linking to each home page",
+      "status": "PASS",
+      "detail": "",
+      "ms": 151
+    },
+    {
+      "id": "TC-27",
+      "acs": [
+        "AC-16",
+        "AC-29",
+        "FR-11",
+        "NFR-03",
+        "US-07"
+      ],
+      "title": "Every language page: one h1 and one main, no skipped heading levels, every link/button/field has an accessible name, same navigation and footer on all pages of a language, current page marked once",
+      "status": "FAIL",
+      "detail": "/en/privacy.html: current-page marking [], want [privacy.html] | /ru/privacy.html: current-page marking [], want [privacy.html] | /kk/privacy.html: current-page marking [], want [privacy.html]",
+      "ms": 885
+    },
+    {
+      "id": "TC-28",
+      "acs": [
+        "AC-30",
+        "NFR-01",
+        "NFR-03"
+      ],
+      "title": "Browser text size set to 200 %: text really doubles (relative units) and no page scrolls sideways or clips content at 1280 and 640 px",
+      "status": "FAIL",
+      "detail": "EXCEPTION: page.addStyleTag: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-KlCYbEmqvnBbculBqHu3I/M/XisMbqzLCipr/JQkQ0Y='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+      "ms": 104
+    }
+  ]
+}

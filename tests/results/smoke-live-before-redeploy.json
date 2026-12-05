@@ -1,0 +1,45 @@
+{
+  "note": "Run in the built-in browser pane against the first deployment (before the review changes were uploaded). The 24 canonical problems are expected: that version has no canonical link. Everything else passed.",
+  "origin": "https://kamashev-syrym.freedev.app",
+  "protocol": "https:",
+  "date": "2026-12-05T17:07:22.766Z",
+  "pages": 25,
+  "links": 31,
+  "problems": [
+    "/en/: canonical []",
+    "/en/education.html: canonical []",
+    "/en/subjects.html: canonical []",
+    "/en/activities.html: canonical []",
+    "/en/projects.html: canonical []",
+    "/en/plans.html: canonical []",
+    "/en/contact.html: canonical []",
+    "/en/privacy.html: canonical []",
+    "/ru/: canonical []",
+    "/ru/education.html: canonical []",
+    "/ru/subjects.html: canonical []",
+    "/ru/activities.html: canonical []",
+    "/ru/projects.html: canonical []",
+    "/ru/plans.html: canonical []",
+    "/ru/contact.html: canonical []",
+    "/ru/privacy.html: canonical []",
+    "/kk/: canonical []",
+    "/kk/education.html: canonical []",
+    "/kk/subjects.html: canonical []",
+    "/kk/activities.html: canonical []",
+    "/kk/projects.html: canonical []",
+    "/kk/plans.html: canonical []",
+    "/kk/contact.html: canonical []",
+    "/kk/privacy.html: canonical []"
+  ],
+  "info": {
+    "sitemapUrls": 25,
+    "pagesWithUtf8InHeader": 25,
+    "noTrailingSlash": {
+      "status": 200,
+      "finalUrl": "https://kamashev-syrym.freedev.app/en/",
+      "redirected": true
+    },
+    "htaccess": 0
+  },
+  "ok": false
+}

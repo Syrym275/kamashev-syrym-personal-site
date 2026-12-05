@@ -1,0 +1,24 @@
+{
+  "label": "review-d14-before-fix",
+  "base": "http://localhost:8080",
+  "date": "2026-12-05T17:07:53.361Z",
+  "browser": "chromium 157.0.8103.78 (Playwright 1.63.0)",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "results": [
+    {
+      "id": "TC-28",
+      "acs": [
+        "AC-30",
+        "NFR-01",
+        "NFR-03"
+      ],
+      "title": "Browser text size set to 200 %: text really doubles (relative units) and no page scrolls sideways or clips content at 1280 and 640 px",
+      "status": "FAIL",
+      "detail": "640px /kk/: scrollWidth 665 > 640",
+      "ms": 2305
+    }
+  ]
+}

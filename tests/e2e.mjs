@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSy
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { SITE_URL } from '../src/config.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -95,6 +96,9 @@ await test('TC-02', ['AC-04'], 'Root: remembered language wins, then browser lan
     { name: 'no store, browser ru', locale: 'ru-RU', store: null, want: '/ru/' },
     { name: 'no store, browser kk', locale: 'kk-KZ', store: null, want: '/kk/' },
     { name: 'no store, unsupported fr', locale: 'fr-FR', store: null, want: '/en/' },
+    { name: 'invalid stored value xx, browser ru', locale: 'ru-RU', store: 'xx', want: '/ru/' },
+    { name: 'invalid stored value EN (upper case), browser kk', locale: 'kk-KZ', store: 'EN', want: '/kk/' },
+    { name: 'invalid stored value toString, browser fr', locale: 'fr-FR', store: 'toString', want: '/en/' },
   ];
   for (const c of cases) {
     const page = await newPage({ locale: c.locale });
@@ -109,7 +113,7 @@ await test('TC-02', ['AC-04'], 'Root: remembered language wins, then browser lan
 });
 
 // ---------- TC-03 head metadata ----------
-await test('TC-03', ['AC-05', 'FR-12', 'NFR-09'], 'Every page: UTF-8, language-specific title and description, lang attribute, hreflang alternates', async (fail) => {
+await test('TC-03', ['AC-05', 'AC-28', 'FR-12', 'NFR-09'], 'Every page: UTF-8, language-specific title and description, lang attribute, hreflang alternates, one self-referencing canonical link', async (fail) => {
   const page = await newPage();
   const titles = {};
   for (const u of ALL_PAGES) {
@@ -121,6 +125,7 @@ await test('TC-03', ['AC-05', 'FR-12', 'NFR-09'], 'Every page: UTF-8, language-s
       title: document.title,
       desc: document.querySelector('meta[name=description]')?.content || '',
       hreflangs: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang),
+      canonical: [...document.querySelectorAll('link[rel=canonical]')].map((l) => l.href),
     }));
     if (m.charset !== 'UTF-8' || !m.metaCharset) fail(`${u}: charset ${m.charset}`);
     if (!m.title.trim()) fail(`${u}: empty title`);
@@ -129,6 +134,7 @@ await test('TC-03', ['AC-05', 'FR-12', 'NFR-09'], 'Every page: UTF-8, language-s
       const L = langOf(u);
       if (m.lang !== L) fail(`${u}: lang=${m.lang}`);
       for (const h of ['en', 'ru', 'kk', 'x-default']) if (!m.hreflangs.includes(h)) fail(`${u}: missing hreflang ${h}`);
+      if (m.canonical.length !== 1 || m.canonical[0] !== SITE_URL + u) fail(`${u}: canonical link ${JSON.stringify(m.canonical)}, want exactly [${SITE_URL + u}]`);
       if (L !== 'en' && !/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(m.title + m.desc)) fail(`${u}: title/description not in ${L}`);
       (titles[L] ||= []).push(m.title);
     }
@@ -183,7 +189,7 @@ await test('TC-05', ['AC-09', 'NFR-05'], 'External links open safely (rel noopen
 });
 
 // ---------- TC-06 contact form valid submit ----------
-await test('TC-06', ['AC-11', 'FR-10'], 'Contact form, valid input: builds a prefilled mailto draft in each language and sends no request', async (fail) => {
+await test('TC-06', ['AC-11', 'AC-27', 'FR-10'], 'Contact form, valid input: builds a prefilled mailto draft in each language, sends no request, and tells the visitor that nothing is sent until they send the draft', async (fail) => {
   const js = readFileSync(join(root, 'assets/js/site.js'), 'utf8');
   const seam = 'window.location.href = href;';
   if (!js.includes(seam)) { fail('test seam not found in site.js (update the test)'); return; }
@@ -193,6 +199,8 @@ await test('TC-06', ['AC-11', 'FR-10'], 'Contact form, valid input: builds a pre
     await page.route('**/assets/js/site.js', (route) => route.fulfill({ contentType: 'text/javascript', body: patched }));
     await go(page, `/${L}/contact.html`);
     const before = page.__requests.length;
+    const sentBefore = await page.evaluate(() => { const e = document.querySelector('#contact-form .form-sent'); return e ? e.hidden : null; });
+    if (sentBefore !== true) fail(`${L}: the "draft opened" message must exist and be hidden before submit (got ${sentBefore})`);
     await page.fill('#cf-name', 'Test Visitor');
     await page.fill('#cf-email', 'visitor@example.org');
     await page.fill('#cf-message', 'Hello! Привет! Сәлем! & more?');
@@ -204,6 +212,12 @@ await test('TC-06', ['AC-11', 'FR-10'], 'Contact form, valid input: builds a pre
     const subj = decodeURIComponent((href.match(/subject=([^&]*)/) || [])[1] || '');
     if (!subj.trim()) fail(`${L}: empty subject`);
     if (page.__requests.length !== before) fail(`${L}: network request fired on submit: ${page.__requests.slice(before).join(',')}`);
+    const sent = await page.evaluate(() => { const e = document.querySelector('#contact-form .form-sent'); return e ? { hidden: e.hidden, text: e.textContent.trim(), live: e.getAttribute('role') } : null; });
+    if (!sent || sent.hidden) fail(`${L}: no visible "draft opened, nothing sent yet" message after a valid submit`);
+    else {
+      if (sent.text !== content[L].pages.contact.form.afterSubmit) fail(`${L}: message text is not the ${L} text from the content file`);
+      if (sent.live !== 'status') fail(`${L}: message is not announced (role=status)`);
+    }
     if (new URL(page.url()).search) fail(`${L}: form data leaked into the URL`);
     await done(page);
   }
@@ -231,6 +245,7 @@ await test('TC-07', ['AC-12', 'FR-10', 'NFR-09'], 'Contact form, invalid input: 
     if (st.errs.some((e) => e !== d.req) || st.hidden.some(Boolean)) fail(`${L}: required messages missing/wrong`);
     if (st.invalid.some((v) => v !== 'true') || st.described.some((v) => !v)) fail(`${L}: aria-invalid/describedby missing`);
     if (st.summary !== d.sum || st.summaryHidden || st.role !== 'alert') fail(`${L}: error summary not announced`);
+    if (!(await page.$eval('#contact-form .form-sent', (e) => e.hidden).catch(() => false))) fail(`${L}: "draft opened" message is visible after an invalid submit`);
     if (L !== 'en' && !/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(d.req + d.em + d.sum)) fail(`${L}: validation messages not in ${L}`);
     await page.fill('#cf-name', 'A'); await page.fill('#cf-message', 'B'); await page.fill('#cf-email', 'not-an-email');
     await page.click('#contact-form button[type=submit]');
@@ -263,7 +278,7 @@ await test('TC-08', ['AC-13', 'NFR-04'], 'No phone number, student ID, GPA/grade
 
 // ---------- TC-09 responsive: no horizontal scroll ----------
 await test('TC-09', ['AC-14', 'NFR-01'], 'No horizontal scrolling or clipped header from 320 to 1920 px on every page', async (fail) => {
-  const widths = [320, 360, 390, 414, 768, 1024, 1280, 1920];
+  const widths = [320, 360, 390, 414, 568, 640, 768, 844, 1024, 1280, 1920]; // 568 and 844: phones in landscape; 320 and 640: a 1280 px screen at 400% and 200% browser zoom
   const page = await newPage();
   for (const w of widths) {
     await page.setViewportSize({ width: w, height: 800 });
@@ -384,7 +399,7 @@ await test('TC-14', ['AC-18', 'FR-14'], 'prefers-reduced-motion: reduce disables
 });
 
 // ---------- TC-15 404 ----------
-await test('TC-15', ['AC-19', 'FR-13', 'NFR-10'], 'Unknown URL returns HTTP 404 with a page in all three languages linking to each home page', async (fail) => {
+await test('TC-15', ['AC-19', 'FR-13', 'NFR-10'], 'Unknown URLs (top level, inside a language folder, nested) return HTTP 404 with a styled page in all three languages linking to each home page', async (fail) => {
   const page = await newPage();
   const r = await page.goto(BASE + '/no-such-page.html');
   if (r.status() !== 404) fail(`status ${r.status()}`);
@@ -396,6 +411,13 @@ await test('TC-15', ['AC-19', 'FR-13', 'NFR-10'], 'Unknown URL returns HTTP 404 
   if (!/[А-Яа-я]/.test(info.text) || !/[ӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(info.text)) fail('Russian/Kazakh text missing');
   const css = await page.evaluate(() => [...document.styleSheets].some((s) => { try { return s.cssRules.length > 20; } catch (e) { return false; } }));
   if (!css) fail('404 page is unstyled');
+  // nested and folder-style unknown URLs must also give HTTP 404 and a styled page (absolute asset paths)
+  for (const u of ['/en/no-such-page.html', '/ru/no/such/page/', '/kk/no-such-folder/x.html']) {
+    const r2 = await page.goto(BASE + u);
+    if (r2.status() !== 404) fail(`${u}: status ${r2.status()}`);
+    const styled = await page.evaluate(() => [...document.styleSheets].some((s) => { try { return s.cssRules.length > 20; } catch (e) { return false; } }));
+    if (!styled) fail(`${u}: 404 page is unstyled at this depth`);
+  }
   await done(page);
 });
 
@@ -499,9 +521,9 @@ await test('TC-20', ['AC-01', 'US-01'], 'Home page above the fold: name, intro, 
 });
 
 // ---------- TC-21 performance ----------
-await test('TC-21', ['AC-26', 'NFR-06', 'US-06'], 'Slow-4G emulation (1.6 Mbit/s, 150 ms RTT): every page <= 500 KB transferred and LCP <= 2.5 s', async (fail) => {
+await test('TC-21', ['AC-26', 'NFR-06', 'US-06'], 'Slow-4G emulation (1.6 Mbit/s, 150 ms RTT, 390 px phone, cold cache): every one of the 24 language pages <= 500 KB (decoded bytes, so stricter than compressed) and LCP <= 2.5 s', async (fail) => {
   let worst = 0, worstLcp = 0;
-  for (const u of ['/en/', '/ru/subjects.html', '/kk/projects.html', '/en/contact.html']) {
+  for (const u of LANG_PAGES) {
     const page = await newPage({ viewport: { width: 390, height: 844 } });
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Network.enable');
@@ -603,10 +625,83 @@ await test('TC-26', ['AC-22', 'NFR-05'], 'Public URL (HTTPS): valid certificate,
   return `issuer ${sec ? sec.issuer : '?'}, valid until ${sec ? new Date(sec.validTo * 1000).toISOString().slice(0, 10) : '?'}; ${httpNote}`;
 });
 
+// ---------- TC-27 structure, accessible names and navigation consistency ----------
+await test('TC-27', ['AC-16', 'AC-29', 'FR-11', 'NFR-03', 'US-07'], 'Every language page: one h1 and one main, no skipped heading levels, every link/button/field has an accessible name, same navigation and footer on all pages of a language, current page marked once', async (fail) => {
+  const page = await newPage();
+  const navSeen = {};
+  const footSeen = {};
+  for (const u of LANG_PAGES) {
+    await go(page, u);
+    const L = langOf(u);
+    const s = await page.evaluate(() => {
+      const name = (el) => {
+        const t = (el.getAttribute('aria-label') || '').trim();
+        if (t) return t;
+        const by = el.getAttribute('aria-labelledby');
+        if (by) { const x = by.split(/\s+/).map((i) => (document.getElementById(i) || {}).textContent || '').join(' ').trim(); if (x) return x; }
+        if (el.labels && el.labels.length) { const x = [...el.labels].map((l) => l.textContent).join(' ').trim(); if (x) return x; }
+        return (el.textContent || '').trim() || (el.querySelector('img[alt]') || { alt: '' }).alt.trim();
+      };
+      const levels = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1]));
+      const skipped = levels.some((l, i) => (i === 0 ? l !== 1 : l > levels[i - 1] + 1));
+      const unnamed = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), textarea, select')].filter((e) => !name(e)).map((e) => e.outerHTML.slice(0, 60));
+      const unnamedNav = [...document.querySelectorAll('nav')].filter((n) => !(n.getAttribute('aria-label') || '').trim()).length;
+      const navLinks = [...document.querySelectorAll('#site-nav a')].map((a) => [a.getAttribute('href'), a.textContent.trim()]);
+      const cur = [...document.querySelectorAll('#site-nav a[aria-current="page"]')].map((a) => a.getAttribute('href'));
+      const sw = [...document.querySelectorAll('.lang-switch a')].map((a) => [a.getAttribute('lang'), a.getAttribute('aria-current')]);
+      const foot = [...document.querySelectorAll('.site-footer a')].map((a) => a.textContent.trim());
+      return { h1: document.querySelectorAll('h1').length, mains: document.querySelectorAll('main').length, levels, skipped, unnamed, unnamedNav, navLinks, cur, sw, foot };
+    });
+    if (s.h1 !== 1) fail(`${u}: ${s.h1} h1 elements`);
+    if (s.mains !== 1) fail(`${u}: ${s.mains} main elements`);
+    if (s.skipped) fail(`${u}: heading levels ${s.levels.join(',')} skip a level`);
+    if (s.unnamed.length) fail(`${u}: no accessible name: ${s.unnamed[0]}`);
+    if (s.unnamedNav) fail(`${u}: ${s.unnamedNav} nav landmark(s) without aria-label`);
+    const file = filePart(u);
+    if (s.navLinks.length !== 7) fail(`${u}: ${s.navLinks.length} primary navigation items (want 7)`);
+    const wantCur = file === 'privacy.html' ? [] : [file]; // the privacy page is linked from the footer, not from the main navigation
+    if (JSON.stringify(s.cur) !== JSON.stringify(wantCur)) fail(`${u}: current-page marking ${JSON.stringify(s.cur)}, want ${JSON.stringify(wantCur)}`);
+    if (s.sw.map((x) => x[0]).join() !== 'en,ru,kk' || s.sw.filter((x) => x[1] === 'true').map((x) => x[0]).join() !== L) fail(`${u}: language switcher ${JSON.stringify(s.sw)}`);
+    const nk = JSON.stringify(s.navLinks);
+    if (navSeen[L] && navSeen[L] !== nk) fail(`${u}: primary navigation differs from the other ${L} pages`);
+    navSeen[L] ||= nk;
+    const fk = JSON.stringify(s.foot);
+    if (footSeen[L] && footSeen[L] !== fk) fail(`${u}: footer links differ from the other ${L} pages`);
+    footSeen[L] ||= fk;
+  }
+  await done(page);
+  return `${LANG_PAGES.length} pages`;
+});
+
+// ---------- TC-28 text size enlarged to 200 % ----------
+await test('TC-28', ['AC-30', 'NFR-01', 'NFR-03'], 'Browser text size set to 200 %: text really doubles (relative units) and no page scrolls sideways or clips content at 1280 and 640 px', async (fail) => {
+  const page = await newPage();
+  for (const w of [1280, 640]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    for (const u of LANG_PAGES) {
+      await go(page, u);
+      const base = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('main p, main li')).fontSize));
+      await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important')); // CSSOM change; an injected <style> would be blocked by the CSP
+      const o = await page.evaluate(() => {
+        const de = document.documentElement;
+        const bad = [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > de.clientWidth + 1 && getComputedStyle(e).position !== 'fixed' && !e.classList.contains('skip-link') && !e.closest('.visually-hidden'); }).slice(0, 2).map((e) => e.className || e.tagName);
+        return { fs: parseFloat(getComputedStyle(document.querySelector('main p, main li')).fontSize), sw: de.scrollWidth, cw: de.clientWidth, bad };
+      });
+      if (o.fs < base * 1.9) fail(`${w}px ${u}: body text ${base}px -> ${o.fs}px (not relative)`);
+      if (o.sw > o.cw + 1) fail(`${w}px ${u}: scrollWidth ${o.sw} > ${o.cw}`);
+      else if (o.bad.length) fail(`${w}px ${u}: content outside viewport: ${o.bad.join(',')}`);
+    }
+  }
+  await done(page);
+  return `2 widths x ${LANG_PAGES.length} pages`;
+});
+
+
+const browserVersion = browser.version();
 await browser.close();
 
 mkdirSync(join(root, 'tests/results'), { recursive: true });
-const summary = { label, base: BASE, date: new Date().toISOString(), browser: 'chromium (Playwright ' + require('playwright/package.json').version + ')', total: results.length, passed: results.filter((r) => r.status === 'PASS').length, failed: results.filter((r) => r.status === 'FAIL').length, skipped: results.filter((r) => r.status === 'SKIP').length, results };
+const summary = { label, base: BASE, date: new Date().toISOString(), browser: 'chromium ' + browserVersion + ' (Playwright ' + require('playwright/package.json').version + ')', total: results.length, passed: results.filter((r) => r.status === 'PASS').length, failed: results.filter((r) => r.status === 'FAIL').length, skipped: results.filter((r) => r.status === 'SKIP').length, results };
 writeFileSync(join(root, `tests/results/${label}.json`), JSON.stringify(summary, null, 2) + '\n');
 console.log(`\n${summary.passed}/${summary.total} passed, ${summary.failed} failed, ${summary.skipped} skipped -> tests/results/${label}.json`);
 process.exit(summary.failed ? 1 : 0);
