@@ -1,0 +1,293 @@
+{
+  "label": "run1-bolt-first-output",
+  "base": "http://localhost:8080",
+  "date": "2026-12-05T11:48:32.938Z",
+  "browser": "chromium (Playwright 1.63.0)",
+  "total": 24,
+  "passed": 11,
+  "failed": 13,
+  "results": [
+    {
+      "id": "TC-01",
+      "acs": [
+        "AC-03",
+        "FR-09"
+      ],
+      "title": "Language switcher on every language page leads to the same page in the chosen language; <html lang> matches",
+      "status": "FAIL",
+      "detail": "/en/ -> ru: landed on /en/ru/, expected /ru/ | /en/ru/: html lang=\"en\", expected ru | /en/ -> kk: landed on /en/kk/, expected /kk/ | /en/kk/: html lang=\"en\", expected kk | /en/education.html -> ru: landed on /en/ru/education.html, expected /ru/education.html | /en/ru/education.html: html lang=\"en\", expected ru | /en/education.html -> kk: landed on /en/kk/education.html, expected /kk/education.html | /en/kk/education.html: html lang=\"en\", expected kk | /en/subjects.html -> ru: landed on /en/ru/subjects.html, expected /ru/subjects.html | /en/ru/subjects.html: html lang=\"en\", expected ru | /en/subjects.html -> kk: landed on /en/kk/subjects.html, expected /kk/subjects.html | /en/kk/subjects.html: html lang=\"en\", expected kk | … more",
+      "ms": 7064
+    },
+    {
+      "id": "TC-02",
+      "acs": [
+        "AC-04"
+      ],
+      "title": "Root: remembered language wins, then browser language, otherwise English",
+      "status": "FAIL",
+      "detail": "no store, unsupported fr: got /, want /en/",
+      "ms": 4565
+    },
+    {
+      "id": "TC-03",
+      "acs": [
+        "AC-05",
+        "FR-12",
+        "NFR-09"
+      ],
+      "title": "Every page: UTF-8, language-specific title and description, lang attribute, hreflang alternates",
+      "status": "PASS",
+      "detail": "25 pages",
+      "ms": 804
+    },
+    {
+      "id": "TC-04",
+      "acs": [
+        "AC-10",
+        "FR-11"
+      ],
+      "title": "Every internal link, stylesheet, script and image on every page resolves (HTTP 200) and CSS/JS actually load",
+      "status": "FAIL",
+      "detail": "/: asset 404 /css/site.css | /: asset 404 /js/site.js | /: /img/favicon.svg -> 404 | /: /css/site.css -> 404 | /: /js/site.js -> 404 | /: /en/en/ -> 404 | /: /en/ru/ -> 404 | /: /en/kk/ -> 404 | /: stylesheet not applied | /en/: asset 404 /css/site.css | /en/: asset 404 /js/site.js | /en/: stylesheet not applied | … more",
+      "ms": 1836
+    },
+    {
+      "id": "TC-05",
+      "acs": [
+        "AC-09",
+        "NFR-05"
+      ],
+      "title": "External links open safely (rel noopener noreferrer) and point to the published profiles",
+      "status": "PASS",
+      "detail": "https://github.com/Syrym275 https://www.linkedin.com/in/syrym-kamashev-b7910634a https://github.com/Syrym275/wrist-sleep-staging https://github.com/Syrym275/Smart-Campus-Room-Availability-Checker",
+      "ms": 1196
+    },
+    {
+      "id": "TC-06",
+      "acs": [
+        "AC-11",
+        "FR-10"
+      ],
+      "title": "Contact form, valid input: builds a prefilled mailto draft in each language and sends no request",
+      "status": "FAIL",
+      "detail": "en: mailto target wrong:  | en: body missing fields/Unicode | en: empty subject | en: network request fired on submit: http://localhost:8080/en/contact.html?name=Test+Visitor&email=visitor%40example.org&message=Hello%21+%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21+%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%21+%26+more%3F,http://localhost:8080/css/site.css,http://localhost:8080/js/site.js | en: form data leaked into the URL | ru: mailto target wrong:  | ru: body missing fields/Unicode | ru: empty subject | ru: network request fired on submit: http://localhost:8080/ru/contact.html?name=Test+Visitor&email=visitor%40example.org&message=Hello%21+%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21+%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%21+%26+more%3F,http://localhost:8080/css/site.css,http://localhost:8080/js/site.js | ru: form data leaked into the URL | kk: mailto target wrong:  | kk: body missing fields/Unicode | … more",
+      "ms": 547
+    },
+    {
+      "id": "TC-07",
+      "acs": [
+        "AC-12",
+        "FR-10",
+        "NFR-09"
+      ],
+      "title": "Contact form, invalid input: field errors and summary in the page language, focus on first invalid field, ARIA state",
+      "status": "FAIL",
+      "detail": "en: focus on  | en: required messages missing/wrong | en: aria-invalid/describedby missing | en: error summary not announced | en: invalid-email message/focus wrong () | ru: focus on  | ru: required messages missing/wrong | ru: aria-invalid/describedby missing | ru: error summary not announced | ru: invalid-email message/focus wrong () | kk: focus on  | kk: required messages missing/wrong | … more",
+      "ms": 871
+    },
+    {
+      "id": "TC-08",
+      "acs": [
+        "AC-13",
+        "NFR-04"
+      ],
+      "title": "No phone number, student ID, GPA/grades, home address or ALMA/NDA detail anywhere on the published pages",
+      "status": "PASS",
+      "detail": "26 pages scanned",
+      "ms": 935
+    },
+    {
+      "id": "TC-09",
+      "acs": [
+        "AC-14",
+        "NFR-01"
+      ],
+      "title": "No horizontal scrolling or clipped header from 320 to 1920 px on every page",
+      "status": "PASS",
+      "detail": "8 widths x 26 pages",
+      "ms": 5901
+    },
+    {
+      "id": "TC-10",
+      "acs": [
+        "AC-14",
+        "FR-11",
+        "US-06"
+      ],
+      "title": "Mobile menu (390 px) opens and closes by tap, Escape closes it, current page is marked",
+      "status": "FAIL",
+      "detail": "en: nav visible before opening | en: aria-expanded not true | en: Escape did not close menu | en: second tap did not close menu | ru: nav visible before opening | ru: aria-expanded not true | ru: Escape did not close menu | ru: second tap did not close menu | kk: nav visible before opening | kk: aria-expanded not true | kk: Escape did not close menu | kk: second tap did not close menu",
+      "ms": 719
+    },
+    {
+      "id": "TC-11",
+      "acs": [
+        "AC-15",
+        "US-06"
+      ],
+      "title": "Tap targets on a 390 px phone are at least 44x44 px (buttons, nav, switcher, footer links, form fields)",
+      "status": "FAIL",
+      "detail": "/en/: brand:Syrym Kamashev 114x17 | /en/: A:English 49x17 | /en/: A:Русский 56x17 | /en/: A:Қазақша 58x17 | /en/: menu-btn:Open menu\n     86x21 | /en/: A:Home 39x17 | /en/: A:Education 65x17 | /en/: A:Subjects 54x17 | /en/: A:Activities 62x17 | /en/: A:Projects 52x17 | /en/: A:Plans 35x17 | /en/: A:Contact 50x17 | … more",
+      "ms": 468
+    },
+    {
+      "id": "TC-12",
+      "acs": [
+        "AC-16",
+        "US-07"
+      ],
+      "title": "Keyboard: first Tab shows the skip link, every focusable element shows a visible focus indicator",
+      "status": "FAIL",
+      "detail": "/en/: no visible focus on A.brand | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on BUTTON.menu-btn | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | /en/: no visible focus on A. | … more",
+      "ms": 821
+    },
+    {
+      "id": "TC-13",
+      "acs": [
+        "AC-17",
+        "NFR-03"
+      ],
+      "title": "axe-core WCAG 2.x A/AA scan (light and dark): 0 serious or critical violations on every page; all images have alt",
+      "status": "FAIL",
+      "detail": "light /: target-size (serious) x15: .skip-link | light /en/: target-size (serious) x15: .skip-link | light /en/education.html: target-size (serious) x15: .skip-link | light /en/subjects.html: target-size (serious) x15: .skip-link | light /en/activities.html: target-size (serious) x15: .skip-link | light /en/projects.html: target-size (serious) x15: .skip-link | light /en/plans.html: target-size (serious) x15: .skip-link | light /en/contact.html: target-size (serious) x17: .skip-link | light /en/privacy.html: target-size (serious) x15: .skip-link | light /ru/: target-size (serious) x15: .skip-link | light /ru/education.html: target-size (serious) x15: .skip-link | light /ru/subjects.html: target-size (serious) x15: .skip-link | … more",
+      "ms": 11940
+    },
+    {
+      "id": "TC-14",
+      "acs": [
+        "AC-18",
+        "FR-14"
+      ],
+      "title": "prefers-reduced-motion: reduce disables every animation and transition; normal mode still animates",
+      "status": "FAIL",
+      "detail": "normal mode: no animation present at all (FR-14 not implemented)",
+      "ms": 309
+    },
+    {
+      "id": "TC-15",
+      "acs": [
+        "AC-19",
+        "FR-13",
+        "NFR-10"
+      ],
+      "title": "Unknown URL returns HTTP 404 with a page in all three languages linking to each home page",
+      "status": "PASS",
+      "detail": "",
+      "ms": 85
+    },
+    {
+      "id": "TC-16",
+      "acs": [
+        "AC-21",
+        "AC-22",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "title": "All requests are same-origin, CSP meta on every page, no CSP violations, no console/page errors, no cookies",
+      "status": "FAIL",
+      "detail": "/: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/education.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/subjects.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/activities.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/projects.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/plans.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/contact.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /en/privacy.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /ru/: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /ru/education.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | /ru/subjects.html: console: Failed to load resource: the server responded with a status of 404 (Not Found) | … more",
+      "ms": 4738
+    },
+    {
+      "id": "TC-17",
+      "acs": [
+        "AC-24",
+        "NFR-10"
+      ],
+      "title": "JavaScript disabled: content and navigation are visible and readable; the contact form cannot leak typed data",
+      "status": "FAIL",
+      "detail": "/en/contact.html: form is usable without JS and would submit typed data in the URL (GET contact.html) | /ru/contact.html: form is usable without JS and would submit typed data in the URL (GET contact.html) | /kk/contact.html: form is usable without JS and would submit typed data in the URL (GET contact.html)",
+      "ms": 632
+    },
+    {
+      "id": "TC-18",
+      "acs": [
+        "NFR-10",
+        "FR-09"
+      ],
+      "title": "Error handling: blocked/throwing localStorage does not break language switching or the root redirect",
+      "status": "FAIL",
+      "detail": "switch failed when storage throws: http://localhost:8080/en/kk/education.html",
+      "ms": 209
+    },
+    {
+      "id": "TC-19",
+      "acs": [
+        "AC-02",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-20",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-08"
+      ],
+      "title": "Required content present in all three languages (intro, education, subjects without grades, activities, projects, plans, privacy)",
+      "status": "PASS",
+      "detail": "",
+      "ms": 853
+    },
+    {
+      "id": "TC-20",
+      "acs": [
+        "AC-01",
+        "US-01"
+      ],
+      "title": "Home page above the fold: name, intro, navigation (desktop) or menu button (phone) and language selector visible without scrolling",
+      "status": "PASS",
+      "detail": "phone check accepts the visible menu button as the navigation control",
+      "ms": 162
+    },
+    {
+      "id": "TC-21",
+      "acs": [
+        "AC-26",
+        "NFR-06",
+        "US-06"
+      ],
+      "title": "Slow-4G emulation (1.6 Mbit/s, 150 ms RTT): every page <= 500 KB transferred and LCP <= 2.5 s",
+      "status": "PASS",
+      "detail": "worst page 10 KB, worst LCP 356 ms",
+      "ms": 3212
+    },
+    {
+      "id": "TC-22",
+      "acs": [
+        "AC-23",
+        "NFR-07",
+        "NFR-09"
+      ],
+      "title": "Key-parity check passes and no ru/kk text is left identical to English (except an explicit allow-list of names and technical terms)",
+      "status": "PASS",
+      "detail": "",
+      "ms": 50
+    },
+    {
+      "id": "TC-23",
+      "acs": [
+        "AC-05",
+        "FR-12"
+      ],
+      "title": "sitemap.xml lists all 24 language pages and every listed URL exists",
+      "status": "PASS",
+      "detail": "25 URLs",
+      "ms": 82
+    },
+    {
+      "id": "TC-24",
+      "acs": [
+        "AC-22",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "title": "Repository hygiene: no secrets, no placeholders/lorem/TODO, no dependencies, no unused files, source files UTF-8",
+      "status": "PASS",
+      "detail": "35 files scanned",
+      "ms": 5
+    }
+  ]
+}
