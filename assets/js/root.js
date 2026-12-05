@@ -18,7 +18,6 @@
       }
     }
   }
-  if (target) {
-    window.location.replace(target + '/');
-  }
+  // Unsupported browser language: English (the chooser stays visible if the redirect fails).
+  window.location.replace((target || 'en') + '/');
 })();

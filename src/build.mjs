@@ -68,7 +68,7 @@ function pageHref(lang, file) {
 
 function buildLangSwitcher(lang, file) {
   return langs.map((l) => {
-    const href = pageHref(l, file);
+    const href = '../' + pageHref(l, file); // from /<lang>/ up to the site root, then into the other language
     const label = escapeHtml(content[l].langName);
     const cur = l === lang ? ' aria-current="true"' : '';
     return `<a href="${href}" lang="${l}" hreflang="${l}"${cur}>${label}</a>`;
@@ -99,7 +99,7 @@ function renderPage(c, lang, file, innerTemplate) {
     title: p.title,
     description: p.description,
     headLinks: headLinks(lang, file),
-    assetsBase: '..',
+    assetsBase: '../assets',
     site: c.site,
     ui: c.ui,
     footer: c.footer,
@@ -110,6 +110,8 @@ function renderPage(c, lang, file, innerTemplate) {
     langSwitcher: buildLangSwitcher(lang, file),
     nav: navHtml,
     emailDisplay: `${EMAIL_USER} (at) ${EMAIL_DOMAIN}`,
+    emailUser: EMAIL_USER,
+    emailDomain: EMAIL_DOMAIN,
     p: withNoLink(p),
   };
   const contentHtml = fill(innerTemplate, vars);

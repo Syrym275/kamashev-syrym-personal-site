@@ -42,8 +42,8 @@ body {
 }
 @media (min-width: 640px) { body { font-size: 1.0625rem; } }
 
-h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
-h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); overflow-wrap: break-word; }
+h1 { font-size: clamp(1.5rem, 7vw, 1.9rem); letter-spacing: -0.02em; } /* long Russian words must fit at 320 px */
 h2 { font-size: 1.35rem; }
 h3 { font-size: 1.1rem; }
 p { margin: 0 0 var(--space-2); }
@@ -85,18 +85,22 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  flex-wrap: wrap; /* brand, language links and menu button wrap on 320 px screens */
+  gap: 0 var(--space-2);
   padding: var(--space-2) var(--space-2) 0;
   max-width: 72ch;
   margin: 0 auto;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   text-decoration: none;
   color: var(--text);
   font-size: 1.05rem;
 }
-.header-tools { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: 44px; }
 
 .lang-switch { display: flex; gap: 2px; }
 .lang-switch a {
@@ -187,6 +191,8 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-outline:hover { background: var(--accent-soft); filter: none; }
 
 .text-link { font-weight: 600; }
+/* 44 px touch targets for stand-alone links (AC-15) */
+.text-link, .card a, .footer-links a, .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .card-grid, .lang-chooser, .footer-links { list-style: none; margin: 0; padding: 0; }
 .card-grid { display: grid; gap: var(--space-2); }
@@ -328,3 +334,9 @@ a:hover { text-decoration-thickness: 2px; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Without JavaScript the form could only submit typed data to the server in the URL: hide it and show a note. */
+.noscript-note { display: none; }
+html:not(.js) .noscript-note { display: block; }
+html:not(.js) .contact-form { display: none; }
+html:not(.js) .menu-btn { display: none; } /* the menu toggle does nothing without JS; the links are already shown */
