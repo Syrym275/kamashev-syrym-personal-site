@@ -14,6 +14,7 @@ async (opts = {}) => {
   const get = async (path) => {
     const r = await fetch(origin + path, { cache: 'no-store', redirect: 'follow' });
     const buf = await r.arrayBuffer();
+    if (r.status === 200 && /src="\/aes\.js"/.test(new TextDecoder().decode(buf).slice(0, 400))) throw new Error('HOST_ROBOT_CHECK');
     return { status: r.status, type: (r.headers.get('content-type') || '').toLowerCase(), url: r.url, redirected: r.redirected, text: new TextDecoder().decode(buf), hash: await sha(buf) };
   };
   const man = opts.manifest || null;
@@ -28,7 +29,13 @@ async (opts = {}) => {
   const doc = (t) => new DOMParser().parseFromString(t, 'text/html');
 
   // 1. root page and sitemap
-  const root = await get('/');
+  let root;
+  try { root = await get('/'); } catch (e) {
+    if (e.message !== 'HOST_ROBOT_CHECK') throw e;
+    out.problems.push('The host answered with its robot-check page because this client has no cookie yet. Open any page of the site in a browser tab first, then run the check from that tab.');
+    out.ok = false;
+    return out;
+  }
   if (root.status !== 200) bad(`/ answers ${root.status}`);
   const rd = doc(root.text);
   for (const l of ['en', 'ru', 'kk']) if (![...rd.querySelectorAll('a')].some((a) => a.getAttribute('href') === l + '/')) bad(`root page has no link to ${l}/`);
@@ -96,6 +103,10 @@ async (opts = {}) => {
   if (location.protocol === 'https:' && ht.status === 200 && /ErrorDocument|Options/.test(ht.text)) bad('/.htaccess is served to visitors'); // the local dev server is not Apache and does serve it
   out.info.htaccess = ht.status;
   if (man) { out.info.filesComparedWithBuild = compared; if (compared < Object.keys(man).length - 1) bad(`only ${compared} of ${Object.keys(man).length} files could be compared with the build manifest (.htaccess cannot be read from outside)`); }
+  // cookies visible to scripts: only the one the free host sets for its robot check is expected
+  const cookieNames = document.cookie ? document.cookie.split('; ').map((c) => c.split('=')[0]) : [];
+  out.info.cookies = cookieNames;
+  for (const n of cookieNames) if (n !== '__test') bad(`unexpected cookie ${n}`);
   out.ok = out.problems.length === 0;
   return out;
 }

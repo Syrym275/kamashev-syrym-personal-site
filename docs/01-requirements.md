@@ -41,7 +41,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | FR-05 | A projects page presents projects or evidence of skills, linking only to items that are safe to publish. | Must |
 | FR-06 | A plans page presents future study and career plans. | Should |
 | FR-07 | A contact page offers a contact method that does not expose unnecessary personal data (profile link and a mail-draft form). | Must |
-| FR-08 | A privacy page states what is published, that there are no cookies or trackers, and how contact data is handled. | Must |
+| FR-08 | A privacy page states what is published, that the site sets no cookies of its own and uses no trackers, names any cookie that the free host adds, and how contact data is handled. | Must |
 | FR-09 | Every page offers EN, RU and KK links that lead to the same page in the chosen language; the choice is remembered on the device in the browser's local storage (key `lang`, value `en`, `ru` or `kk` only, no expiry); a missing, unreadable or invalid stored value is ignored. | Must |
 | FR-10 | The contact form validates required fields and the email format on the client and shows messages in the page language; nothing is sent to or stored on a server. | Must |
 | FR-11 | All pages share one navigation and footer, mark the current page and provide a skip link. | Must |
@@ -56,7 +56,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | NFR-01 | Responsiveness | No horizontal scrolling and no overlapping content from 320 px to 1920 px wide. |
 | NFR-02 | Usability | Any page is at most 2 clicks from home; switching language takes 1 click; terminology is the same across pages. |
 | NFR-03 | Accessibility | Target WCAG 2.2 AA: landmarks, alt text, keyboard operation, visible focus, contrast of at least 4.5:1; the automated axe-core scan reports 0 serious or critical violations. |
-| NFR-04 | Privacy | No phone number, home address, student ID, grades, documents or private photos are published; no cookies, trackers or third-party requests. |
+| NFR-04 | Privacy | No phone number, home address, student ID, grades, documents or private photos are published; the site itself sets no cookies and uses no trackers or third-party requests (the free host adds one robot-check cookie, which the privacy page names). |
 | NFR-05 | Security | HTTPS only on the public URL; no secrets in the repository; no server-side code; external links use `rel="noopener noreferrer"`; a restrictive Content-Security-Policy `<meta>` is set. |
 | NFR-06 | Performance | Each page is at most 500 KB transferred (without photographs); the largest content shows within 2.5 s on an emulated mid-range mobile connection. |
 | NFR-07 | Maintainability | Visible text lives only in `content/*.json`; one template per page type; README and AGENTS.md describe commands and conventions; a key-parity check keeps the three languages in sync. |
@@ -100,7 +100,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | AC-17 | US-07 | **Given** any page **When** I scan it with axe-core **Then** it reports 0 serious or critical violations, every non-decorative image has alt text and text contrast is at least 4.5:1. |
 | AC-18 | US-07 | **Given** my system asks for reduced motion **When** I open any page **Then** animations and transitions are disabled. |
 | AC-19 | US-08 | **Given** an unknown URL **When** the host shows the 404 page **Then** it explains the problem and links to the home page in each language. |
-| AC-20 | US-09 | **Given** the privacy page **When** I read it **Then** it lists what is published, states that no cookies or trackers are used and explains how contact data is handled. |
+| AC-20 | US-09 | **Given** the privacy page **When** I read it **Then** it lists what is published, states that the site sets no cookies of its own and uses no trackers, names the cookie that the free host sets (`__test`) and explains how contact data is handled. |
 | AC-21 | US-09 | **Given** any page **When** it loads **Then** all requests go to the site's own origin (no third-party requests). |
 | AC-22 | US-09 | **Given** the public URL **When** I open it **Then** it is served over HTTPS with a valid certificate, every page carries a Content-Security-Policy `<meta>` and no secret appears in the repository. |
 | AC-23 | US-10 | **Given** the three content files **When** the key-parity check runs **Then** all have identical keys and no value is empty, a placeholder or untranslated. |

@@ -426,7 +426,7 @@
     },
     "privacy": {
       "title": "Privacy: Syrym Kamashev",
-      "description": "What this website publishes and collects: no cookies, no trackers, and one language preference stored on your device.",
+      "description": "What this website publishes and collects: no trackers, no cookies of its own, and one language preference stored on your device.",
       "h1": "Privacy statement",
       "intro": "Short and plain.",
       "sections": [
@@ -436,7 +436,7 @@
         },
         {
           "title": "What is collected",
-          "text": "Nothing is collected by this website. There are no cookies, no analytics and no third-party scripts, fonts or images."
+          "text": "Nothing is collected by this website. It sets no cookies of its own and has no analytics and no third-party scripts, fonts or images."
         },
         {
           "title": "What is stored on your device",
@@ -448,7 +448,7 @@
         },
         {
           "title": "Hosting",
-          "text": "The site is hosted on the free plan of InfinityFree. The host may keep technical server logs, such as IP addresses, under its own policy."
+          "text": "The site is hosted on the free plan of InfinityFree. On your first visit the host runs a robot check that needs JavaScript and stores one technical cookie called __test in your browser; I cannot switch this off. The host may also keep technical server logs, such as IP addresses, under its own policy."
         }
       ]
     },

@@ -1,0 +1,33 @@
+{
+  "label": "review-cookie-before-fix",
+  "base": "http://localhost:8080",
+  "date": "2026-12-06T07:38:52.057Z",
+  "browser": "chromium 157.0.8103.78 (Playwright 1.63.0)",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "results": [
+    {
+      "id": "TC-19",
+      "acs": [
+        "AC-02",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-20",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-08"
+      ],
+      "title": "Required content present in all three languages (intro, education, subjects without grades, activities, projects, plans, privacy)",
+      "status": "FAIL",
+      "detail": "en privacy: the cookie that the free host sets (__test, found on the public site) is not disclosed | ru privacy: the cookie that the free host sets (__test, found on the public site) is not disclosed | kk privacy: the cookie that the free host sets (__test, found on the public site) is not disclosed",
+      "ms": 1387
+    }
+  ]
+}

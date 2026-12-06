@@ -493,6 +493,7 @@ await test('TC-19', ['AC-02', 'AC-06', 'AC-07', 'AC-08', 'AC-20', 'FR-01', 'FR-0
     if (!kbtu[L].test(t.education) || !is[L].test(t.education) || !school[L].test(t.education)) fail(`${L} education: KBTU/major/school missing`);
     for (const p of ['activities', 'projects', 'plans', 'privacy']) if (t[p].replace(/\s+/g, ' ').length < 150) fail(`${L} ${p}: too little content`);
     if (!cookies[L].test(t.privacy)) fail(`${L} privacy: no statement about cookies`);
+    if (!/__test/.test(t.privacy)) fail(`${L} privacy: the cookie that the free host sets (__test, found on the public site) is not disclosed`);
     await go(page, `/${L}/subjects.html`);
     const subs = await page.$$eval('main li', (li) => li.map((x) => x.innerText.trim()).filter(Boolean));
     if (subs.length < 21) fail(`${L} subjects: ${subs.length} items, expected 21`);

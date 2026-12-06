@@ -192,4 +192,4 @@ function copyDir(src, dest) {
 copyDir('assets', join(outDir, 'assets'));
 writeFileSync(join(outDir, '.htaccess'), read('.htaccess'));
 
-console.log(`site/ written: ${langs.length * pages.length + 3} HTML pages, sitemap.xml, assets`);
+console.log(`site/ written: ${langs.length * pages.length + 2} HTML pages (language pages, root chooser, 404), sitemap.xml, assets`);

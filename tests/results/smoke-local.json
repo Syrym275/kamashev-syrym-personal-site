@@ -1,7 +1,7 @@
 {
   "origin": "http://localhost:8080",
   "protocol": "http:",
-  "date": "2026-12-05T17:11:22.263Z",
+  "date": "2026-12-06T07:39:22.485Z",
   "pages": 25,
   "links": 31,
   "problems": [],
@@ -14,7 +14,8 @@
       "redirected": false
     },
     "htaccess": 200,
-    "filesComparedWithBuild": 31
+    "filesComparedWithBuild": 31,
+    "cookies": []
   },
   "ok": true
 }

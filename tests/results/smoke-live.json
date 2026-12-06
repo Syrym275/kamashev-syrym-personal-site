@@ -1,0 +1,21 @@
+{
+  "note": "Run in the built-in browser pane on the public URL after the upload of build 18c514f (before the privacy-page correction D-18). Every sitemap URL, asset and internal link requested directly; 31 files compared by SHA-256 with the tested build (tests/results/site-manifest.json at that commit).",
+  "origin": "https://kamashev-syrym.freedev.app",
+  "protocol": "https:",
+  "date": "2026-12-06T07:37:52.405Z",
+  "pages": 25,
+  "links": 31,
+  "problems": [],
+  "info": {
+    "sitemapUrls": 25,
+    "pagesWithUtf8InHeader": 25,
+    "noTrailingSlash": {
+      "status": 200,
+      "finalUrl": "https://kamashev-syrym.freedev.app/en/",
+      "redirected": true
+    },
+    "htaccess": 0,
+    "filesComparedWithBuild": 31
+  },
+  "ok": true
+}

@@ -32,7 +32,7 @@ The site is **static**: the free host runs no Node.js, so everything the visitor
 
 **Language-switching mechanism:** three real language folders. The switcher is three plain links to the same file name in the other language (`/en/education.html` to `/ru/education.html`), so it works without JavaScript and the visitor never leaves the page they were on. JavaScript only stores the choice (`localStorage` key `lang`) so that the root page can send returning visitors to their language. First-time visitors go to the browser language if it is `kk`, `ru` or `en`, otherwise to English.
 
-**Storage approach:** no database, no cookies. The only client storage is one `localStorage` value (`lang`) holding `en`, `ru` or `kk`; it is declared on the privacy page. The contact form stores nothing and sends nothing: on a valid submit it builds a `mailto:` link, so the visitor's own mail program sends the message.
+**Storage approach:** no database, no cookies set by the site (the free host adds one robot-check cookie, `__test`, which the privacy page names). The only client storage is one `localStorage` value (`lang`) holding `en`, `ru` or `kk`; it is declared on the privacy page. The contact form stores nothing and sends nothing: on a valid submit it builds a `mailto:` link, so the visitor's own mail program sends the message.
 
 ## 5. Design decisions and trade-offs
 
