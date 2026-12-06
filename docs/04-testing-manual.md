@@ -32,10 +32,22 @@ Result column is filled in after each run; the report has the screenshots and th
 | M-03 | Contact form in each language: empty submit shows the page-language error; valid submit opens a mail draft with the right address, subject and body (Gmail app or Apple Mail, desktop mail client) and the message "nothing is sent until you send the draft" appears under the button (AC-27); try a long message (~800 characters) in Russian and note any truncation (D-13) | **Partly done** (5 Dec, 21:45): English contact page, valid submit opened a Microsoft Outlook draft addressed to the published address (S7a) and the message arrived in Gmail with the typed name, e-mail and text (S7b). Russian, Kazakh and the long-message case still to do |
 | M-04 | Click every external link (GitHub profile, wrist-sleep-staging, Smart Campus, LinkedIn) from the public site in a private window; each opens without signing in | pending |
 | M-05 | Firefox and Safari (desktop or iOS) smoke test: language switching on three pages, menu, form validation message, Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | pending |
-| M-06 | A Kazakh-speaking reader reads all Kazakh pages and lists corrections; the author applies or rejects each one | pending |
+| M-06 | A Kazakh-speaking reader reads all Kazakh pages and lists corrections; the author applies or rejects each one | **Done** (6 Dec): a Kazakh-speaking relative of the author read all 222 text rows of the review sheet (the sheet lists every Kazakh string with its English and Russian meaning; the reader's name is in the report only). Empty cells in the last column meant "correct", because the reader was asked to write only the corrections. 8 rows had a correction: 6 applied, 2 applied in part (log below). The whole automated suite was run again on the changed text: 27 of 28 passed, 1 skipped (`tests/results/run5-after-kazakh-review.json`) |
 | M-07 | User test with a second person (script below) | pending |
-| M-08 | Screenshots of the public site: desktop and phone, in all three languages | **Done** (S1–S4, S7a, S7b, S8 in `docs/screenshots/`; desktop in all three languages, one phone view; phone menu and phone form errors were not captured) |
+| M-08 | Screenshots of the public site: desktop and phone, in all three languages | **Done** (S1–S4, S7a, S7b, S8 in `docs/screenshots/`; desktop in all three languages, one phone view; phone menu and phone form errors were not captured; the university e-mail addresses visible in S7a and S7b are covered with grey boxes) |
 | M-09 | After every upload to the host: run `tests/deployed-smoke.js` from the browser pane on the public URL with the checksums of the tested build; every page, asset, 404 depth, canonical link, cookie and file checksum must pass | **Run 1** (6 Dec, upload of the build from 18c514f, before the privacy-page correction): pass, 25 pages, 31 assets and links, 31 files identical to the tested build (`tests/results/smoke-live-run1.json`). **Run 2** (6 Dec, 08:00 UTC, after the privacy pages were uploaded again): pass, 0 problems, 25 pages, 31 assets and links, 31 of 31 files identical to the current build, only cookie `__test` (`tests/results/smoke-live.json`). Between the two runs the host still served the old privacy pages after two upload attempts (probably the FTP client skipping files it judged unchanged); the checksum comparison is what showed it |
+
+### Kazakh review log (M-06)
+| Sheet row | Place on the site | Original | Reader's correction | Decision |
+|---|---|---|---|---|
+| 25 | home page meta description | `…студенті, машиналық оқыту саласында жұмыс істейтін Сырым Камашевтің жеке сайты.` | the clause about machine learning moved to the front, the rest unchanged | applied (the reader's text had no full stop; the full stop of the original was kept) |
+| 40 | home page, plans teaser heading | Алда не бар | Келесі | applied |
+| 60 | subjects page description | `…тақырыптар бойынша…` | `…түрлі тақырыптар бойынша…` | applied |
+| 135 | projects page introduction | Жобалардан таңдама. | Жобалар таңдамасы. | applied |
+| 175 | plans page introduction | Мен қайда бара жатқаным. | Менің қайда бара жатқаным. | applied |
+| 193 | form hint under the button | Түйме | Батырма | applied (the word for "button" is now the same everywhere it occurs) |
+| 218 | privacy page, contact data | Түймені … кетеді | Батырманы … «жіберідерді» | «Батырманы» applied. The second change gives «жіберідерді», which is not a Kazakh word and looks like a typing slip, so the original «кетеді» was kept and the reader was asked what was meant |
+| 221 | 404 page title | Бет табылмады | Бұл парақша табылмады | «Бұл» applied. «парақша» not applied: the navigation («Басты бет») and the text of the same page use «бет», and one term for "page" is kept across the site |
 
 ### User test script (M-07), about 10 minutes, on the tester's own phone
 1. "Open this address. What is this site about?" (pass: the tester names the author, the university and the field within 10 seconds; one tester is an observation about the wording, not a measured rate)
@@ -49,6 +61,7 @@ Record per task: done without help / with help / failed, time, and any comment a
 ## 6. Known limitations
 - Automated tests run in Chromium only; Firefox and Safari are manual (M-05).
 - No screen-reader test (NVDA, VoiceOver or TalkBack) was run. Accessibility is covered by axe-core in light and dark mode, keyboard and focus checks, page-structure and accessible-name checks (TC-27), text size 200 % and widths from 320 to 1920 px; a screen-reader pass is recommended further work.
+- Kazakh text was read by one reader, who was asked to mark only the rows that needed a correction; a row left empty is taken as correct. The author does not read Kazakh, so he could not check the reader's choices himself (two were queried, see the log).
 - One tester only: the user test is a usability observation, not a statistic.
 - `mailto:` hands the message to the visitor's own mail program; there is no server-side form and no delivery confirmation (a deliberate privacy decision, see `docs/02-content-privacy.md`).
 - Free hosting: no control over response headers (so no HSTS or `frame-ancestors`; the Content-Security-Policy is a `<meta>` tag), the host may keep server logs, and uptime is best-effort.

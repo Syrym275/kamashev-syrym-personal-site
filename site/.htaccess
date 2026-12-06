@@ -1,0 +1,5 @@
+# Trilingual 404 page (the host cannot know the visitor's language).
+ErrorDocument 404 /404.html
+
+# Do not list directory contents.
+Options -Indexes

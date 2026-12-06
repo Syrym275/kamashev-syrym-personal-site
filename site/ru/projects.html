@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
+<title>Проекты: Сырым Камашев</title>
+<meta name="description" content="Проекты Сырыма Камашева по машинному обучению и разработке: определение стадий сна по данным носимых устройств, ИИ-регулятор для здания, образовательная платформа и проверка бронирования.">
+<link rel="alternate" hreflang="en" href="https://kamashev-syrym.freedev.app/en/projects.html">
+<link rel="alternate" hreflang="ru" href="https://kamashev-syrym.freedev.app/ru/projects.html">
+<link rel="alternate" hreflang="kk" href="https://kamashev-syrym.freedev.app/kk/projects.html">
+<link rel="alternate" hreflang="x-default" href="https://kamashev-syrym.freedev.app/en/projects.html">
+<link rel="canonical" href="https://kamashev-syrym.freedev.app/ru/projects.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Сырым Камашев</a>
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Язык">
+        <a href="../en/projects.html" lang="en" hreflang="en">English</a>
+        <a href="../ru/projects.html" lang="ru" hreflang="ru" aria-current="true">Русский</a>
+        <a href="../kk/projects.html" lang="kk" hreflang="kk">Қазақша</a>
+      </nav>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-label menu-label-open">Открыть меню</span>
+        <span class="menu-label menu-label-close" hidden>Закрыть меню</span>
+      </button>
+    </div>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Главная навигация">
+    <ul>
+      
+      <li><a href="index.html">Главная</a></li>
+      
+      <li><a href="education.html">Образование</a></li>
+      
+      <li><a href="subjects.html">Дисциплины</a></li>
+      
+      <li><a href="activities.html">Деятельность</a></li>
+      
+      <li><a href="projects.html" aria-current="page">Проекты</a></li>
+      
+      <li><a href="plans.html">Планы</a></li>
+      
+      <li><a href="contact.html">Контакты</a></li>
+      
+    </ul>
+  </nav>
+</header>
+<main id="main" class="content">
+<h1>Проекты</h1>
+<p class="intro">Подборка проектов. Ссылки есть только на публичные репозитории.</p>
+<div class="project-list">
+  
+  <article class="panel project reveal">
+    <h2>Определение стадий сна по данным браслета</h2>
+    <p class="kind">Машинное обучение, индивидуальный проект</p>
+    <p>Классифицирует 30-секундные эпохи сна по стадиям, используя только данные носимого на запястье устройства: пульс, движение по акселерометру и число шагов. Метки получены из ночной полисомнографии.</p>
+    <ul class="plain-list">
+      
+      <li>Данные: набор PhysioNet с движением и пульсом с запястья и метками полисомнографии.</li>
+      
+      <li>Сравниваются базовые модели Random Forest и LightGBM, а также CNN+LSTM, двунаправленная GRU с CRF, Transformer с CRF и двухступенчатая иерархическая GRU.</li>
+      
+      <li>Реализовано на Python, PyTorch, scikit-learn и LightGBM в блокнотах Jupyter.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Python</li>
+      
+      <li class="tag">PyTorch</li>
+      
+      <li class="tag">LightGBM</li>
+      
+      <li class="tag">Временные ряды</li>
+      
+    </ul>
+    
+    <p><a class="btn btn-outline" href="https://github.com/Syrym275/wrist-sleep-staging" target="_blank" rel="noopener noreferrer">Смотреть на GitHub<span class="visually-hidden"> (откроется в новой вкладке)</span></a></p>
+    
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>ALMA</h2>
+    <p class="kind">Обучение с подкреплением, командный проект по работе</p>
+    <p>ИИ-регулятор отопления и охлаждения здания. Использует обучение с подкреплением, чтобы добиться лучшего теплового комфорта при расходе энергии, близком к стандартному регулятору. Это командный проект с моей работы.</p>
+    <ul class="plain-list">
+      
+      <li>Код и результаты конфиденциальны, поэтому здесь не публикуются.</li>
+      
+      <li>Перед проверкой в реальных условиях модель оценивалась в симуляции.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Обучение с подкреплением</li>
+      
+      <li class="tag">Системы управления</li>
+      
+      <li class="tag">HVAC</li>
+      
+    </ul>
+    
+    
+    <p class="muted">Публичной ссылки нет</p>
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>EduPath</h2>
+    <p class="kind">Веб-приложение, ИИ-платформа</p>
+    <p>Платформа на основе ИИ, помогающая студентам находить университеты и программы, где они смогут раскрыться, с учётом личности, интересов, финансов и рынка труда.</p>
+    <ul class="plain-list">
+      
+      <li>Проект ещё в разработке и пока недоступен публично.</li>
+      
+      <li>Репозиторий закрытый, поэтому публичной ссылки нет.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Веб-приложение</li>
+      
+      <li class="tag">ИИ</li>
+      
+      <li class="tag">Образование</li>
+      
+    </ul>
+    
+    
+    <p class="muted">Публичной ссылки нет</p>
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>Smart Campus Room Availability Checker</h2>
+    <p class="kind">Учебный проект</p>
+    <p>Небольшой веб-прототип, который показывает, можно ли забронировать аудиторию на выбранное время. Используются вымышленные данные, реальные бронирования не создаются.</p>
+    <ul class="plain-list">
+      
+      <li>Проверяются правила: корректность ввода, время начала в будущем, максимальная длительность 120 минут, отсутствие пересечений с существующими бронированиями и заблокированные аудитории.</li>
+      
+      <li>Написан на React и TypeScript, с автоматическими тестами, документированным списком критериев приёмки и проверяемыми pull request.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">React</li>
+      
+      <li class="tag">TypeScript</li>
+      
+      <li class="tag">Тестирование</li>
+      
+    </ul>
+    
+    <p><a class="btn btn-outline" href="https://github.com/Syrym275/Smart-Campus-Room-Availability-Checker" target="_blank" rel="noopener noreferrer">Смотреть на GitHub<span class="visually-hidden"> (откроется в новой вкладке)</span></a></p>
+    
+    
+  </article>
+  
+</div>
+
+</main>
+<footer class="site-footer">
+  <p>© 2026 Сырым Камашев</p>
+  <ul class="footer-links">
+    <li><a href="privacy.html">Конфиденциальность</a></li>
+    <li><a href="https://github.com/Syrym275" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+    <li><a href="https://www.linkedin.com/in/syrym-kamashev-b7910634a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+  </ul>
+</footer>
+</body>
+</html>

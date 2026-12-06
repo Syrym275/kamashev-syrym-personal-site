@@ -71,7 +71,7 @@ Added after the cross-check review (`docs/06-ai-use-and-review.md`, findings QA-
 
 | # | Check | Method | Result |
 |---|---|---|---|
-| 1 | Published text in EN, RU and KK matches the classification above | TC-08 scans every published page (phone, student-ID format, grades, home address, confidential terms from an outside deny-list); sentence-by-sentence fact check against the author's statements (D-12); the author reads EN and RU; Kazakh goes to a Kazakh reader (M-06) | automated part passes; fact check done; Kazakh review pending |
+| 1 | Published text in EN, RU and KK matches the classification above | TC-08 scans every published page (phone, student-ID format, grades, home address, confidential terms from an outside deny-list); sentence-by-sentence fact check against the author's statements (D-12); the author reads EN and RU; Kazakh goes to a Kazakh reader (M-06) | automated part passes; fact check done; Kazakh reader's corrections applied (M-06) |
 | 2 | Images and their metadata | the only image file in the build is `favicon.svg`: drawn shapes, no text, no `<metadata>`, no title; no photographs by decision | pass |
 | 3 | Downloadable files | none: the build has 26 HTML files, 1 CSS, 2 JS, 1 SVG, 1 XML and `.htaccess` (32 files, listed with checksums in `tests/results/site-manifest.json`) | pass |
 | 4 | External links: public, owned by the author, nothing secret behind them | four links only: the author's GitHub and LinkedIn profiles and two public repositories (wrist-sleep-staging, Smart Campus); the private project and the work project have no link | checked when written; click-through in a private window is M-04 |

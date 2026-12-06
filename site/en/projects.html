@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
+<title>Projects: Syrym Kamashev</title>
+<meta name="description" content="Machine-learning and software projects by Syrym Kamashev: sleep staging from wearable data, an AI building controller, an education platform and a booking checker.">
+<link rel="alternate" hreflang="en" href="https://kamashev-syrym.freedev.app/en/projects.html">
+<link rel="alternate" hreflang="ru" href="https://kamashev-syrym.freedev.app/ru/projects.html">
+<link rel="alternate" hreflang="kk" href="https://kamashev-syrym.freedev.app/kk/projects.html">
+<link rel="alternate" hreflang="x-default" href="https://kamashev-syrym.freedev.app/en/projects.html">
+<link rel="canonical" href="https://kamashev-syrym.freedev.app/en/projects.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Syrym Kamashev</a>
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../en/projects.html" lang="en" hreflang="en" aria-current="true">English</a>
+        <a href="../ru/projects.html" lang="ru" hreflang="ru">Русский</a>
+        <a href="../kk/projects.html" lang="kk" hreflang="kk">Қазақша</a>
+      </nav>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-label menu-label-open">Open menu</span>
+        <span class="menu-label menu-label-close" hidden>Close menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+    <ul>
+      
+      <li><a href="index.html">Home</a></li>
+      
+      <li><a href="education.html">Education</a></li>
+      
+      <li><a href="subjects.html">Subjects</a></li>
+      
+      <li><a href="activities.html">Activities</a></li>
+      
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      
+      <li><a href="plans.html">Plans</a></li>
+      
+      <li><a href="contact.html">Contact</a></li>
+      
+    </ul>
+  </nav>
+</header>
+<main id="main" class="content">
+<h1>Projects</h1>
+<p class="intro">A selection of projects. I link only to repositories that are public.</p>
+<div class="project-list">
+  
+  <article class="panel project reveal">
+    <h2>Wrist sleep staging</h2>
+    <p class="kind">Machine learning, individual project</p>
+    <p>Classifies 30-second sleep epochs into sleep stages using only data from a wrist-worn wearable: heart rate, accelerometer motion and step count. Labels come from overnight polysomnography.</p>
+    <ul class="plain-list">
+      
+      <li>Data: the PhysioNet dataset of wrist-worn motion and heart rate with polysomnography labels.</li>
+      
+      <li>Compares a Random Forest and LightGBM baseline with CNN+LSTM, bidirectional GRU with a CRF, a Transformer with a CRF and a two-stage hierarchical GRU.</li>
+      
+      <li>Built with Python, PyTorch, scikit-learn and LightGBM in Jupyter notebooks.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Python</li>
+      
+      <li class="tag">PyTorch</li>
+      
+      <li class="tag">LightGBM</li>
+      
+      <li class="tag">Time series</li>
+      
+    </ul>
+    
+    <p><a class="btn btn-outline" href="https://github.com/Syrym275/wrist-sleep-staging" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>ALMA</h2>
+    <p class="kind">Reinforcement learning, team project at work</p>
+    <p>An AI controller for building heating and cooling. It uses reinforcement learning to aim for better thermal comfort at similar energy use to a standard controller. It is a team project from my work.</p>
+    <ul class="plain-list">
+      
+      <li>The code and the results are confidential, so they are not published here.</li>
+      
+      <li>It was evaluated in simulation before any real-world trial.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Reinforcement learning</li>
+      
+      <li class="tag">Control systems</li>
+      
+      <li class="tag">HVAC</li>
+      
+    </ul>
+    
+    
+    <p class="muted">No public link</p>
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>EduPath</h2>
+    <p class="kind">Web application, AI platform</p>
+    <p>An AI-driven platform that helps students find universities and programmes where they can thrive, combining personality, interests, finances and the labour market.</p>
+    <ul class="plain-list">
+      
+      <li>It is still in development and not yet publicly available.</li>
+      
+      <li>The repository is private, so there is no public link.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">Web application</li>
+      
+      <li class="tag">AI</li>
+      
+      <li class="tag">Education</li>
+      
+    </ul>
+    
+    
+    <p class="muted">No public link</p>
+    
+  </article>
+  
+  <article class="panel project reveal">
+    <h2>Smart Campus Room Availability Checker</h2>
+    <p class="kind">Course project</p>
+    <p>A small web prototype that tells whether a campus room can be booked for a chosen time slot. It uses fictional data and creates no real bookings.</p>
+    <ul class="plain-list">
+      
+      <li>Rules checked: valid input, a start time in the future, a maximum duration of 120 minutes, no overlap with existing bookings, and blocked rooms.</li>
+      
+      <li>Written in React and TypeScript with an automated test suite, a documented acceptance-criteria list and reviewed pull requests.</li>
+      
+    </ul>
+    <ul class="tags">
+      
+      <li class="tag">React</li>
+      
+      <li class="tag">TypeScript</li>
+      
+      <li class="tag">Testing</li>
+      
+    </ul>
+    
+    <p><a class="btn btn-outline" href="https://github.com/Syrym275/Smart-Campus-Room-Availability-Checker" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    
+    
+  </article>
+  
+</div>
+
+</main>
+<footer class="site-footer">
+  <p>© 2026 Syrym Kamashev</p>
+  <ul class="footer-links">
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="https://github.com/Syrym275" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.linkedin.com/in/syrym-kamashev-b7910634a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+  </ul>
+</footer>
+</body>
+</html>
