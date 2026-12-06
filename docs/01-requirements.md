@@ -128,6 +128,7 @@ Project: personal website of Syrym Kamashev, KBTU Information Systems student (S
 | B-10 Deployment to InfinityFree, deployed-site checks, release tag | NFR-05, NFR-06, AC-21, AC-22 | Must | 2 |
 | B-11 Authentication (optional) | none | Won't (this release) | none |
 | B-12 Refinements from the second-tool review (post-submit message, canonical link, structure and zoom checks, invalid stored language) | FR-09, FR-10, FR-11, FR-12, NFR-01, NFR-03; AC-04, AC-27 to AC-30 | Must | 2 |
+| B-13 Visual refresh: a less plain look (suggested by both user-test participants; the site was deliberately kept plain: system fonts, no third-party assets, NFR-03, NFR-06) | NFR-01, NFR-03, NFR-06 | Could | none (not started) |
 
 **Iteration 1 (Saturday 5 December):** requirements, content, design, first generated site, first tests. **Iteration 2 (Sunday 6 December):** quality fixes, agentic review, user test, deployment, evidence and reflection. What changed after each checkpoint is recorded in `docs/checkpoints.md`.
 
