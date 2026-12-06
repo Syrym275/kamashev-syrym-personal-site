@@ -1,10 +1,10 @@
 # Security and dependability review (T6)
 
-Scope: the static site in `site/`, its build, the repository and the free host. Evidence is from `tests/e2e.mjs` unless noted. Public-site rows are completed after launch.
+Scope: the static site in `site/`, its build, the repository and the free host. Evidence is from `tests/e2e.mjs` unless noted. Public-site rows were completed after launch from the public URL (M-02, M-09).
 
 | Area | Risk | Control in this project | Evidence | Status |
 |---|---|---|---|---|
-| Transport | Content read or changed in transit | HTTPS from the host's free certificate; all links and assets are same-origin or `https://` | TC-26 (public URL), TC-16 (no `http://` requests), M-02 | pending launch |
+| Transport | Content read or changed in transit | HTTPS from the host's free certificate; all links and assets are same-origin or `https://` | TC-16 (no `http://` requests, local), M-02 (padlock; `http://` jumps to `https://`), M-09 (all 25 pages and assets requested over HTTPS on the public URL). TC-26 as a Playwright test was not run: the public host cannot be reached from the test environment | verified on the public site |
 | Input validation | Bad or hostile form input | Required-field and e-mail format check in the page language; input is never put into HTML (only into a `mailto:` URL through `encodeURIComponent`); nothing is sent to a server | TC-07, TC-06 | verified locally |
 | Injection / XSS | Script injected through content | Build step escapes every `{{value}}`; raw HTML only for strings the build itself creates; CSP `script-src 'self'` blocks inline script | code review (`src/build.mjs`), TC-16 (no inline scripts, no CSP violations) | verified locally |
 | Third parties | Tracking, supply chain | No CDN, fonts, analytics, cookies; zero npm dependencies in the site; Playwright and axe-core are test tools only and are not in `package.json` | TC-16, TC-24 | verified locally |
