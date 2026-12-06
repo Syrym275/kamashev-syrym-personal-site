@@ -7,8 +7,8 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 | 1 | Requirements: scope, public/private content, stories, criteria, backlog | 5 Dec 2026 | Done (entry below) |
 | 2 | Design: sitemap, wireframes, UML, architecture, multilingual plan | 5 Dec 2026 | Done (entry below) |
 | 3 | Prototype: first deployed or local version, repository structure, risks | 5 Dec 2026 | Done (entry below) |
-| 4 | Quality: traceability, executed tests, defects, agentic review, corrections | 5 Dec 2026 | Done locally (entry below); public-site rows pending |
-| 5 | Launch: public URL, final evidence, reflection, demonstration | | Pending |
+| 4 | Quality: traceability, executed tests, defects, agentic review, corrections | 5 Dec 2026 | Done (entries below) |
+| 5 | Launch: public URL, final evidence, reflection, demonstration | 6 Dec 2026 | Done (entry below) |
 
 ## Checkpoint 1: requirements (iteration 1)
 **Review method:** a script (`tests/check-ids.py`) checks that identifiers are unique and sequential, that every functional and non-functional requirement is covered by a user story and by the backlog, and that every story has an acceptance criterion.
@@ -62,3 +62,10 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 
 **Kazakh review (6 Dec):** a Kazakh-speaking reader checked all 222 text rows; 8 rows had corrections, 6 were applied and 2 in part (`docs/04-testing-manual.md`, log of M-06); the whole suite was run again (27 of 28 passed, 1 skipped).
 
+
+## Checkpoint 5: launch (iteration 2)
+**Review method (self-review, no teacher approval is claimed):** the public site was checked from a browser after every upload with `tests/deployed-smoke.js` and a checksum comparison with the tested build (M-09); manual tests M-01 to M-05 were done on the author's phone and laptop; one user test was done with relatives of the author (M-07); the Kazakh text was read by a Kazakh speaker (M-06); the report and the evidence file were read by the author.
+
+**Findings:** the host kept old files after an upload twice (found only because of the checksum comparison); the privacy pages did not name the host's cookie (D-18, fixed earlier the same day); the user test found nothing wrong in how the site works, and both participants said the design is too plain (backlog item B-13, not started). Open limits: the host robot check, no two-factor authentication on the hosting account, browsers of the manual check not named, no screen-reader test.
+
+**Changes made after the checkpoint:** the corrected Kazakh pages and `404.html` were uploaded; the final check on the public URL (run 3) passed with 31 of 31 files identical; release tag `v1.0.0`.

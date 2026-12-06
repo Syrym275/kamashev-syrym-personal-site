@@ -1,0 +1,24 @@
+{
+  "note": "Run 2. Run in the built-in browser pane on the public URL after the privacy pages were uploaded again (host Last-Modified 07:57:45-47 UTC for en, kk, ru privacy.html). Every sitemap URL, asset and internal link requested directly; 31 files compared by SHA-256 with tests/results/site-manifest.json (the build at commit c5de7a7, which contains the corrected privacy pages of D-18). Run 1 is in smoke-live-run1.json.",
+  "origin": "https://kamashev-syrym.freedev.app",
+  "protocol": "https:",
+  "date": "2026-12-06T08:00:30.132Z",
+  "pages": 25,
+  "links": 31,
+  "problems": [],
+  "info": {
+    "sitemapUrls": 25,
+    "pagesWithUtf8InHeader": 25,
+    "noTrailingSlash": {
+      "status": 200,
+      "finalUrl": "https://kamashev-syrym.freedev.app/en/",
+      "redirected": true
+    },
+    "htaccess": 0,
+    "filesComparedWithBuild": 31,
+    "cookies": [
+      "__test"
+    ]
+  },
+  "ok": true
+}
