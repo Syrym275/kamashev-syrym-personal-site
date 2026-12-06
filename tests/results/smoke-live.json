@@ -1,5 +1,5 @@
 {
-  "note": "Run in the built-in browser pane on the public URL after the upload of build 18c514f (before the privacy-page correction D-18). Every sitemap URL, asset and internal link requested directly; 31 files compared by SHA-256 with the tested build (tests/results/site-manifest.json at that commit).",
+  "note": "Run in the built-in browser pane on the public URL after the upload of the build made from commit 18c514f (before the privacy-page correction D-18). Every sitemap URL, asset and internal link requested directly; 31 files compared by SHA-256 with the checksums of that build.",
   "origin": "https://kamashev-syrym.freedev.app",
   "protocol": "https:",
   "date": "2026-12-06T07:37:52.405Z",

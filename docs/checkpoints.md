@@ -56,7 +56,7 @@ The slides list five "teacher supervision checkpoints". On 5 December 2026 (09:5
 ## Checkpoint 4 (continued): cross-check of the requirements by a second AI tool (iteration 2)
 **Review method:** the requirements file was given to an AI chat tool other than Claude with a request for a senior QA review. Each of its 32 findings was checked against the requirements, the code, the tests and the public site (`docs/06-ai-use-and-review.md`, section 6).
 
-**Findings that held up:** no canonical link, no message after the form click, a page that scrolled sideways at 200 % text size in Kazakh, and the author's student ID inside a test file (D-14..D-17). Most other findings were already covered by existing tests; three were rejected with reasons.
+**Findings that held up:** no canonical link, no message after the form click, a page that scrolled sideways at 200 % text size in Kazakh, the author's student ID inside a test file, and (from checking the public site, as the review asked) a cookie that the free host sets although the privacy page said there were none (D-14..D-18). Most other findings were already covered by existing tests; three were rejected with reasons.
 
-**Changes made after the checkpoint:** acceptance criteria AC-27..AC-30 (30 in total), risks R-07 and R-08, backlog item B-12, FR-09 and AC-04 made precise; tests TC-27 and TC-28 added and seven tests made stricter (28 in total); fixes in 3cda4ce and f21dc43; the changes still have to be uploaded and re-checked on the public site (M-09).
+**Changes made after the checkpoint:** acceptance criteria AC-27..AC-30 (30 in total), risks R-07 and R-08, backlog item B-12, FR-09 and AC-04 made precise; tests TC-27 and TC-28 added and seven tests made stricter (28 in total); fixes in 3cda4ce, f21dc43 and 1ae5b83 (privacy page in three languages); the changes still have to be uploaded and re-checked on the public site (M-09).
 

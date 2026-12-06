@@ -65,6 +65,8 @@ for ac, us, txt in acs:
         note = 'Firefox and WebKit could not be installed in the build sandbox, so only Chromium is automated.'
     if ac == 'AC-22':
         note = 'HTTPS is checked on the public URL by TC-26 and M-02; CSP and secrets by TC-16 and TC-24.'
+    if ac == 'AC-20':
+        note = 'Wording tightened after the public site showed a cookie set by the host (D-18); TC-19 now requires the privacy page to name it, and failed first (review-cookie-before-fix.json).'
     if ac == 'AC-27':
         note = 'Added after the second-tool review (finding QA-02); failed first (run in review-before-fixes.json). Real mail-app hand-off: M-03.'
     if ac == 'AC-28':
